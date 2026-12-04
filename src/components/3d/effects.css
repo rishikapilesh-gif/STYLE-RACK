@@ -1,0 +1,25 @@
+
+.customizer {
+  background: #17100d;
+  color: #f5e6c8;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.customizer h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.saree-preview {
+  width: 280px;
+  height: 180px;
+  margin: 25px auto;
+  border: 3px solid #d4af37;
+  border-radius: 8px;
+}
+
+.customizer input {
+  margin: 15px;
+  cursor: pointer;
+}
