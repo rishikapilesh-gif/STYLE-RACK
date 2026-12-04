@@ -1,0 +1,613 @@
+
+/* =====================================
+   STYLERACK - HERITAGE WEAVES
+   PERSON 1 DESIGN SYSTEM
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #1A0F0A;
+  --secondary: #2A1A10;
+  --gold: #C9A227;
+  --light-gold: #E8D48B;
+  --cream: #F5EAD8;
+  --muted: #B8A88A;
+  --border: rgba(201,162,39,0.35);
+  --transition: 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.sr-section h2,
+.sr-section h3,
+.sr-hero h1,
+.sr-thread h2 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* =====================================
+   COMMON COMPONENTS
+===================================== */
+
+.sr-section {
+  padding: 90px 7%;
+  background: var(--bg);
+  color: var(--cream);
+}
+
+.sr-eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.sr-section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.sr-section-heading h2,
+.sr-thread h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.sr-section-heading h2 span,
+.sr-thread h2 span {
+  color: var(--gold);
+}
+
+.sr-section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.sr-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 24px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.sr-btn-gold {
+  background: var(--gold);
+  color: var(--bg);
+  border: 1px solid var(--gold);
+}
+
+.sr-btn-gold:hover {
+  background: var(--light-gold);
+  border-color: var(--light-gold);
+}
+
+.sr-btn-outline {
+  color: var(--light-gold);
+  border: 1px solid var(--gold);
+  background: transparent;
+}
+
+.sr-btn-outline:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* =====================================
+   LOADER
+===================================== */
+
+.sr-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--gold);
+}
+
+.sr-loader h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px;
+  letter-spacing: 8px;
+  margin: 15px 0;
+}
+
+.sr-loader p {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.loader-mandala {
+  font-size: 65px;
+  color: var(--gold);
+}
+
+.loader-track {
+  width: 160px;
+  height: 2px;
+  background: #59432A;
+  margin-top: 25px;
+}
+
+.loader-progress {
+  height: 100%;
+  background: var(--gold);
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.sr-navbar {
+  position: absolute;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(26,15,10,0.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  color: var(--cream);
+}
+
+.sr-logo {
+  color: var(--cream);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.sr-logo span {
+  color: var(--gold);
+}
+
+.sr-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.sr-nav-links a,
+.sr-cart {
+  color: var(--cream);
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+.sr-nav-links a:hover,
+.sr-cart:hover {
+  color: var(--gold);
+}
+
+.sr-menu-toggle {
+  display: none;
+  background: transparent;
+  color: var(--gold);
+  border: none;
+  cursor: pointer;
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.sr-hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 130px 10% 100px;
+  color: var(--cream);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15,8,4,0.94),
+      rgba(15,8,4,0.35)
+    ),
+    url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=2000')
+    center/cover no-repeat;
+}
+
+.sr-hero-content {
+  max-width: 750px;
+  position: relative;
+  z-index: 2;
+}
+
+.sr-hero h1 {
+  font-size: clamp(48px, 7vw, 90px);
+  line-height: 1.05;
+  font-weight: 500;
+  margin: 25px 0;
+}
+
+.sr-hero h1 span {
+  color: var(--gold);
+}
+
+.sr-hero-content > p {
+  color: var(--muted);
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.sr-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.sr-scroll {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* =====================================
+   HISTORY
+===================================== */
+
+.sr-history-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.sr-history-card {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  padding: 30px 24px;
+  min-height: 230px;
+  transition: var(--transition);
+}
+
+.sr-history-card:hover {
+  border-color: var(--light-gold);
+  transform: translateY(-7px);
+}
+
+.sr-number {
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.sr-history-card h3 {
+  color: var(--light-gold);
+  font-size: 26px;
+}
+
+.sr-history-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =====================================
+   TEMPLE INSPIRATION
+===================================== */
+
+.sr-temple {
+  background: #21140D;
+}
+
+.sr-motif-grid,
+.sr-ceremony-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.sr-motif-card,
+.sr-ceremony-card {
+  overflow: hidden;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.sr-motif-card:hover,
+.sr-ceremony-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-7px);
+}
+
+.sr-motif-card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+}
+
+.sr-motif-info {
+  padding: 22px;
+}
+
+.sr-motif-info h3 {
+  color: var(--light-gold);
+  font-size: 27px;
+  margin: 0;
+}
+
+.sr-motif-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =====================================
+   THREAD OF GOLD
+===================================== */
+
+.sr-thread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  background: var(--bg);
+  color: var(--cream);
+  padding: 100px 9%;
+}
+
+.sr-thread-image img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+}
+
+.sr-thread-content h3 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+}
+
+.sr-thread-content > p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.sr-thread-details {
+  border-left: 2px solid var(--gold);
+  padding-left: 20px;
+  margin-top: 30px;
+}
+
+.sr-thread-details p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sr-thread-details strong {
+  color: var(--light-gold);
+}
+
+/* =====================================
+   CEREMONIES
+===================================== */
+
+.sr-ceremony-card img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+
+.sr-ceremony-info {
+  padding: 25px;
+}
+
+.sr-ceremony-info > span {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.sr-ceremony-info h3 {
+  color: var(--light-gold);
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.sr-ceremony-info p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 13px;
+  min-height: 48px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.sr-footer {
+  background: #100905;
+  color: var(--cream);
+  padding: 65px 8% 20px;
+  border-top: 1px solid var(--border);
+}
+
+.sr-footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 45px;
+}
+
+.sr-footer-main p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sr-footer-tagline {
+  color: var(--gold) !important;
+}
+
+.sr-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sr-footer-links h3 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+}
+
+.sr-footer-links a {
+  color: var(--muted);
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+.sr-footer-links a:hover {
+  color: var(--gold);
+}
+
+.sr-footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sr-footer-bottom p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+  .sr-history-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sr-thread {
+    gap: 30px;
+    padding: 75px 6%;
+  }
+
+  .sr-motif-card img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 650px) {
+  .sr-navbar {
+    padding: 18px 5%;
+  }
+
+  .sr-menu-toggle {
+    display: block;
+    margin-left: auto;
+    margin-right: 20px;
+  }
+
+  .sr-nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--bg);
+    flex-direction: column;
+    gap: 25px;
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .sr-nav-links.active {
+    display: flex;
+  }
+
+  .sr-hero {
+    min-height: 90vh;
+    padding: 130px 7% 90px;
+    background-position: 60% center;
+  }
+
+  .sr-hero h1 {
+    font-size: 49px;
+  }
+
+  .sr-section {
+    padding: 70px 6%;
+  }
+
+  .sr-history-grid,
+  .sr-motif-grid,
+  .sr-ceremony-grid,
+  .sr-thread {
+    grid-template-columns: 1fr;
+  }
+
+  .sr-thread {
+    padding: 70px 6%;
+  }
+
+  .sr-thread-image img {
+    height: 350px;
+  }
+
+  .sr-footer-main {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .sr-footer-bottom {
+    flex-direction: column;
+  }
+}
