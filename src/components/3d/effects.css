@@ -2,7 +2,7 @@
   background: var(--bg, #1a0f0a);
   color: var(--cream, #f5ead8);
   text-align: center;
-  padding: 80px 7%;
+  padding: 80px 7% 28px;
   border-top: 1px solid var(--border, rgba(201, 162, 39, 0.35));
 }
 
@@ -11,17 +11,35 @@
   font-size: clamp(32px, 4.5vw, 52px);
   font-weight: 500;
   color: var(--cream, #f5ead8);
-  margin: 0 0 12px;
+  margin: 12px 0;
+}
+
+.saree-3d-stage {
+  width: min(560px, 92vw);
+  height: 320px;
+  margin: 18px auto 0;
+  background: radial-gradient(circle at center, #2a1a10 0%, #140b07 100%);
+  border: 1px solid var(--border, rgba(201, 162, 39, 0.35));
+  border-radius: 6px;
+  overflow: hidden;
 }
 
 .saree-preview {
   width: min(320px, 85vw);
-  height: 190px;
-  margin: 28px auto;
+  height: 180px;
+  margin: 24px auto;
   border: 2px solid var(--gold, #c9a227);
   border-radius: 6px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   transition: background 0.25s ease;
+}
+
+.customizer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px auto;
 }
 
 .customizer label {

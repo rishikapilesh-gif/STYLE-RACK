@@ -55,10 +55,10 @@ export default function Navbar({ cartCount = 0, onCartClick }) {
           gap: "8px",
           cursor: "pointer",
         }}
-        aria-label="View curated rack"
+        aria-label="Open trolley"
       >
         <ShoppingBag size={16} />
-        <span>Rack ({cartCount})</span>
+        <span>Trolley ({cartCount})</span>
       </button>
     </header>
   );

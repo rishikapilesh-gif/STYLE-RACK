@@ -6,6 +6,7 @@ const CEREMONIES = [
     occasion: "THE MUHURTHAM",
     title: "Koorai Crimson & Gold",
     price: "₹48,500",
+    priceValue: 48500,
     image:
       "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=900&auto=format&fit=crop",
     description:
@@ -16,6 +17,7 @@ const CEREMONIES = [
     occasion: "EVENING RECEPTION",
     title: "Midnight Emerald Zari",
     price: "₹42,000",
+    priceValue: 42000,
     image:
       "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=900&auto=format&fit=crop",
     description:
@@ -26,6 +28,7 @@ const CEREMONIES = [
     occasion: "SACRED FESTIVALS",
     title: "Saffron Marigold Weave",
     price: "₹36,000",
+    priceValue: 36000,
     image:
       "https://images.unsplash.com/photo-1610030469668-8e9f641aaf41?w=900&auto=format&fit=crop",
     description:
@@ -80,7 +83,7 @@ export default function Ceremonies({ onAddToRack }) {
                   style={{ padding: "10px 16px" }}
                   onClick={() => onAddToRack?.(ceremony)}
                 >
-                  Add to Rack
+                  Add to Trolley
                 </button>
               </div>
             </div>

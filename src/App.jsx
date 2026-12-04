@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, Trash2 } from "lucide-react";
+import { X, Trash2, Plus, Minus, CheckCircle2 } from "lucide-react";
 import Loader from "./components/story/Loader";
 import Navbar from "./components/story/Navbar";
 import Hero from "./components/story/Hero";
@@ -13,41 +13,70 @@ import TempleScene from "./components/3d/TempleScene";
 import SareeCustomizer from "./components/3d/SareeCustomizer";
 
 export default function App() {
-  const [rackItems, setRackItems] = useState([]);
-  const [rackOpen, setRackOpen] = useState(false);
+  const [trolleyItems, setTrolleyItems] = useState([]);
+  const [trolleyOpen, setTrolleyOpen] = useState(false);
+  const [orderPlaced, setOrderPlaced] = useState(false);
   const [customPalette, setCustomPalette] = useState({
     bodyColor: "#800020",
     borderColor: "#D4AF37",
   });
 
-  const handleAddToRack = (item) => {
-    setRackItems((prev) => [
-      ...prev,
-      {
-        ...item,
-        uid: `${item.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      },
-    ]);
-    setRackOpen(true);
+  const handleAddToTrolley = (item) => {
+    setOrderPlaced(false);
+    setTrolleyItems((prev) => {
+      const existingIndex = prev.findIndex((entry) => entry.key === (item.key || item.id));
+      if (existingIndex !== -1) {
+        return prev.map((entry, idx) =>
+          idx === existingIndex ? { ...entry, qty: entry.qty + 1 } : entry
+        );
+      }
+      return [
+        ...prev,
+        {
+          ...item,
+          key: item.key || item.id,
+          qty: 1,
+        },
+      ];
+    });
+    setTrolleyOpen(true);
   };
 
   const handleAddCustomSaree = () => {
-    handleAddToRack({
+    const key = `custom-${customPalette.bodyColor}-${customPalette.borderColor}`;
+    handleAddToTrolley({
       id: "custom-saree",
+      key,
       title: `Custom Saree (${customPalette.bodyColor} / ${customPalette.borderColor})`,
-      occasion: "BESPOKE WEAVE",
+      occasion: "BESPOKE 3D WEAVE",
       price: "₹52,000",
+      priceValue: 52000,
+      swatch: customPalette,
     });
   };
 
-  const handleRemoveFromRack = (uid) => {
-    setRackItems((prev) => prev.filter((item) => item.uid !== uid));
+  const handleUpdateQty = (key, delta) => {
+    setTrolleyItems((prev) =>
+      prev
+        .map((item) => (item.key === key ? { ...item, qty: item.qty + delta } : item))
+        .filter((item) => item.qty > 0)
+    );
   };
+
+  const handleRemoveFromTrolley = (key) => {
+    setTrolleyItems((prev) => prev.filter((item) => item.key !== key));
+  };
+
+  const totalCount = trolleyItems.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = trolleyItems.reduce(
+    (sum, item) => sum + (item.priceValue || 0) * item.qty,
+    0
+  );
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--cream)" }}>
       <Loader />
-      <Navbar cartCount={rackItems.length} onCartClick={() => setRackOpen(true)} />
+      <Navbar cartCount={totalCount} onCartClick={() => setTrolleyOpen(true)} />
 
       <main>
         <Hero />
@@ -87,7 +116,7 @@ export default function App() {
           <ThreadOfGold />
         </div>
 
-        <Ceremonies onAddToRack={handleAddToRack} />
+        <Ceremonies onAddToRack={handleAddToTrolley} />
 
         <div id="customizer">
           <SareeCustomizer onCustomize={setCustomPalette} />
@@ -103,7 +132,7 @@ export default function App() {
               className="sr-btn sr-btn-gold"
               onClick={handleAddCustomSaree}
             >
-              Add Custom Weave to Rack — ₹52,000
+              Add Custom Weave to Trolley — ₹52,000
             </button>
           </div>
         </div>
@@ -111,11 +140,11 @@ export default function App() {
 
       <Footer />
 
-      {rackOpen && (
+      {trolleyOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Your Curated Rack"
+          aria-label="Your Heritage Trolley"
           style={{
             position: "fixed",
             inset: 0,
@@ -124,11 +153,11 @@ export default function App() {
             display: "flex",
             justifyContent: "flex-end",
           }}
-          onClick={() => setRackOpen(false)}
+          onClick={() => setTrolleyOpen(false)}
         >
           <aside
             style={{
-              width: "min(400px, 92vw)",
+              width: "min(420px, 94vw)",
               height: "100%",
               background: "#1A0F0A",
               borderLeft: "1px solid var(--border)",
@@ -157,12 +186,12 @@ export default function App() {
                     color: "var(--gold)",
                   }}
                 >
-                  Your Curated Rack ({rackItems.length})
+                  Heritage Trolley ({totalCount})
                 </h2>
                 <button
                   type="button"
-                  aria-label="Close rack"
-                  onClick={() => setRackOpen(false)}
+                  aria-label="Close trolley"
+                  onClick={() => setTrolleyOpen(false)}
                   style={{
                     background: "transparent",
                     border: "none",
@@ -174,10 +203,39 @@ export default function App() {
                 </button>
               </div>
 
-              {rackItems.length === 0 ? (
+              {orderPlaced ? (
+                <div
+                  style={{
+                    marginTop: "36px",
+                    padding: "24px",
+                    background: "var(--secondary)",
+                    border: "1px solid var(--gold)",
+                    textAlign: "center",
+                  }}
+                >
+                  <CheckCircle2
+                    size={36}
+                    style={{ color: "var(--gold)", margin: "0 auto 12px" }}
+                  />
+                  <h3
+                    style={{
+                      fontFamily: "'Cormorant Garamond', serif",
+                      fontSize: "26px",
+                      color: "var(--light-gold)",
+                      margin: "0 0 10px",
+                    }}
+                  >
+                    Weave Request Confirmed
+                  </h3>
+                  <p style={{ color: "var(--muted)", fontSize: "13px", lineHeight: 1.7 }}>
+                    Thank you! Our Kanchipuram master weavers have received your
+                    trolley selection and will prepare your loom certificate.
+                  </p>
+                </div>
+              ) : trolleyItems.length === 0 ? (
                 <p style={{ color: "var(--muted)", marginTop: "28px", fontSize: "14px" }}>
-                  Your rack is currently empty. Add a ceremonial weave or design
-                  your own heritage saree.
+                  Your trolley is currently empty. Add a ceremonial weave or
+                  design your own 3D heritage saree.
                 </p>
               ) : (
                 <ul
@@ -188,13 +246,13 @@ export default function App() {
                     display: "flex",
                     flexDirection: "column",
                     gap: "14px",
-                    maxHeight: "65vh",
+                    maxHeight: "58vh",
                     overflowY: "auto",
                   }}
                 >
-                  {rackItems.map((item) => (
+                  {trolleyItems.map((item) => (
                     <li
-                      key={item.uid}
+                      key={item.key}
                       style={{
                         background: "var(--secondary)",
                         border: "1px solid var(--border)",
@@ -205,7 +263,7 @@ export default function App() {
                         gap: "12px",
                       }}
                     >
-                      <div>
+                      <div style={{ flex: 1 }}>
                         <span
                           style={{
                             fontSize: "10px",
@@ -215,23 +273,85 @@ export default function App() {
                         >
                           {item.occasion}
                         </span>
-                        <div style={{ fontSize: "15px", marginTop: "4px" }}>
-                          {item.title}
+                        <div
+                          style={{
+                            fontSize: "15px",
+                            marginTop: "4px",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "8px",
+                          }}
+                        >
+                          {item.swatch && (
+                            <span
+                              style={{
+                                width: "16px",
+                                height: "16px",
+                                borderRadius: "50%",
+                                flexShrink: 0,
+                                background: `linear-gradient(90deg, ${item.swatch.bodyColor} 60%, ${item.swatch.borderColor} 60%)`,
+                                border: "1px solid var(--gold)",
+                              }}
+                            />
+                          )}
+                          <span>{item.title}</span>
                         </div>
                         <div
                           style={{
                             fontSize: "13px",
                             color: "var(--light-gold)",
-                            marginTop: "4px",
+                            marginTop: "6px",
                           }}
                         >
                           {item.price}
+                        </div>
+                        <div
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "10px",
+                            marginTop: "10px",
+                            border: "1px solid var(--border)",
+                            padding: "4px 8px",
+                          }}
+                        >
+                          <button
+                            type="button"
+                            aria-label={`Decrease quantity of ${item.title}`}
+                            onClick={() => handleUpdateQty(item.key, -1)}
+                            style={{
+                              background: "transparent",
+                              border: "none",
+                              color: "var(--cream)",
+                              cursor: "pointer",
+                              display: "inline-flex",
+                            }}
+                          >
+                            <Minus size={14} />
+                          </button>
+                          <span style={{ fontSize: "13px", minWidth: "16px", textAlign: "center" }}>
+                            {item.qty}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label={`Increase quantity of ${item.title}`}
+                            onClick={() => handleUpdateQty(item.key, 1)}
+                            style={{
+                              background: "transparent",
+                              border: "none",
+                              color: "var(--cream)",
+                              cursor: "pointer",
+                              display: "inline-flex",
+                            }}
+                          >
+                            <Plus size={14} />
+                          </button>
                         </div>
                       </div>
                       <button
                         type="button"
                         aria-label={`Remove ${item.title}`}
-                        onClick={() => handleRemoveFromRack(item.uid)}
+                        onClick={() => handleRemoveFromTrolley(item.key)}
                         style={{
                           background: "transparent",
                           border: "none",
@@ -247,18 +367,41 @@ export default function App() {
               )}
             </div>
 
-            {rackItems.length > 0 && (
+            {trolleyItems.length > 0 && !orderPlaced && (
               <div style={{ borderTop: "1px solid var(--border)", paddingTop: "16px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: "14px",
+                  }}
+                >
+                  <span style={{ color: "var(--muted)", fontSize: "13px" }}>
+                    Estimated Subtotal
+                  </span>
+                  <strong style={{ color: "var(--gold)", fontSize: "18px" }}>
+                    ₹{subtotal.toLocaleString("en-IN")}
+                  </strong>
+                </div>
                 <button
                   type="button"
                   className="sr-btn sr-btn-gold"
-                  style={{ width: "100%" }}
+                  style={{ width: "100%", marginBottom: "10px" }}
                   onClick={() => {
-                    setRackItems([]);
-                    setRackOpen(false);
+                    setTrolleyItems([]);
+                    setOrderPlaced(true);
                   }}
                 >
-                  Clear Rack &amp; Continue Browsing
+                  Confirm Weave Order
+                </button>
+                <button
+                  type="button"
+                  className="sr-btn sr-btn-outline"
+                  style={{ width: "100%", padding: "10px 16px" }}
+                  onClick={() => setTrolleyItems([])}
+                >
+                  Clear Trolley
                 </button>
               </div>
             )}
