@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StyleRack | Heritage Style Rail &amp; Trolley (Pure HTML &amp; CSS)</title>
+    <title>StyleRack | Brass Hanger Trolley &amp; QR User Stories</title>
     <link rel="stylesheet" href="rail-atelier.css" />
   </head>
   <body>
-    <!-- Pure CSS Trolley Checkboxes (Zero JavaScript) -->
+    <!-- Pure CSS Trolley State Checkboxes -->
     <input type="checkbox" id="trolley-toggle" class="trolley-toggle-input" />
     <input type="checkbox" id="add-koorai" class="trolley-check" />
     <input type="checkbox" id="add-emerald" class="trolley-check" />
@@ -19,8 +19,8 @@
     <header class="rail-nav">
       <a href="#top" class="rail-logo">STYLE<span>RACK</span></a>
       <nav class="rail-nav-links">
-        <a href="#rail">Dresses on the Rail</a>
-        <a href="#lookbook">Curated Lookbook</a>
+        <a href="#trolley-rail">Hanger Trolley</a>
+        <a href="#stories">User Stories</a>
       </nav>
       <div class="nav-actions">
         <label for="trolley-toggle" class="trolley-btn">
@@ -33,358 +33,464 @@
     <main id="top">
       <!-- HERO -->
       <section class="rail-hero">
-        <div class="mandala-halo" aria-hidden="true"></div>
-        <span class="eyebrow">Pure HTML5 &amp; CSS3 • Animated Brass Rail &amp; Trolley</span>
+        <span class="eyebrow">Pure HTML &amp; CSS • Brass Hanger Trolley</span>
         <h1>
-          Heirloom Drapes on the <span>Golden Rail</span>
+          Every Dress Carries a <span>Living Story</span>
         </h1>
         <p>
-          Silk sarees glide smoothly along our brass atelier rail—built
-          entirely with semantic HTML and CSS animations, realistic silk pleats,
-          and a pure CSS Trolley.
+          Explore our heirloom silk sarees gliding along the rolling brass
+          hanger trolley. Scan the QR tag pinned to any dress—or click it—to
+          read the weaver &amp; wearer story.
         </p>
-        <div class="shuttle-divider" aria-hidden="true"></div>
       </section>
 
-      <!-- DRESSES ON THE RAIL -->
-      <section id="rail" class="rail-stage">
+      <!-- ROLLING BRASS HANGER TROLLEY -->
+      <section id="trolley-rail" class="trolley-stage">
         <p class="rail-hint">
-          Hover over any dress to pause the rail • Click Add to Trolley or Inspect
+          Hover to pause the trolley • Scan or click any QR tag for the user story
         </p>
 
-        <div class="rail-bar-wrap">
-          <div class="rail-bar"></div>
+        <div class="hanger-trolley-frame">
+          <div class="trolley-top-rod"></div>
+
+          <div class="rail-viewport">
+            <div class="rail-track">
+              <!-- Set 1 -->
+              <article class="garment-item">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #800020; --dress-border: #d4af37"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a
+                  href="#story-koorai"
+                  class="dress-qr-tag"
+                  title="Scan or click to read Koorai Crimson user story"
+                >
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-koorai"
+                    alt="QR code for Koorai Crimson story"
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Bridal Muhurtham</span>
+                  <h3>Koorai Crimson</h3>
+                  <p>₹48,500</p>
+                  <div class="rail-card-actions">
+                    <label for="add-koorai" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-koorai" class="story-link">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #0b3b2e; --dress-border: #e8d48b"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a
+                  href="#story-emerald"
+                  class="dress-qr-tag"
+                  title="Scan or click to read Midnight Emerald user story"
+                >
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-emerald"
+                    alt="QR code for Midnight Emerald story"
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Evening Reception</span>
+                  <h3>Midnight Emerald</h3>
+                  <p>₹42,000</p>
+                  <div class="rail-card-actions">
+                    <label for="add-emerald" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-emerald" class="story-link">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #b86b11; --dress-border: #5a0d18"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a
+                  href="#story-saffron"
+                  class="dress-qr-tag"
+                  title="Scan or click to read Saffron Marigold user story"
+                >
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-saffron"
+                    alt="QR code for Saffron Marigold story"
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Sacred Festive</span>
+                  <h3>Saffron Marigold</h3>
+                  <p>₹36,000</p>
+                  <div class="rail-card-actions">
+                    <label for="add-saffron" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-saffron" class="story-link">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #123456; --dress-border: #d4af37"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a
+                  href="#story-peacock"
+                  class="dress-qr-tag"
+                  title="Scan or click to read Royal Mayil Blue user story"
+                >
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-peacock"
+                    alt="QR code for Royal Mayil Blue story"
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Temple Motif</span>
+                  <h3>Royal Mayil Blue</h3>
+                  <p>₹44,000</p>
+                  <div class="rail-card-actions">
+                    <label for="add-peacock" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-peacock" class="story-link">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #6b1d4a; --dress-border: #e8d48b"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a
+                  href="#story-lotus"
+                  class="dress-qr-tag"
+                  title="Scan or click to read Kamala Magenta user story"
+                >
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-lotus"
+                    alt="QR code for Kamala Magenta story"
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Bridal Trousseau</span>
+                  <h3>Kamala Magenta</h3>
+                  <p>₹46,500</p>
+                  <div class="rail-card-actions">
+                    <label for="add-lotus" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-lotus" class="story-link">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #a88f63; --dress-border: #7a1717"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a
+                  href="#story-ivory"
+                  class="dress-qr-tag"
+                  title="Scan or click to read Kasavu Ivory Gold user story"
+                >
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-ivory"
+                    alt="QR code for Kasavu Ivory Gold story"
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Temple Morning</span>
+                  <h3>Kasavu Ivory Gold</h3>
+                  <p>₹38,000</p>
+                  <div class="rail-card-actions">
+                    <label for="add-ivory" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-ivory" class="story-link">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Set 2 (Seamless Loop) -->
+              <article class="garment-item" aria-hidden="true">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #800020; --dress-border: #d4af37"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a href="#story-koorai" class="dress-qr-tag" tabindex="-1">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-koorai"
+                    alt=""
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Bridal Muhurtham</span>
+                  <h3>Koorai Crimson</h3>
+                  <p>₹48,500</p>
+                  <div class="rail-card-actions">
+                    <label for="add-koorai" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-koorai" class="story-link" tabindex="-1">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item" aria-hidden="true">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #0b3b2e; --dress-border: #e8d48b"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a href="#story-emerald" class="dress-qr-tag" tabindex="-1">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-emerald"
+                    alt=""
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Evening Reception</span>
+                  <h3>Midnight Emerald</h3>
+                  <p>₹42,000</p>
+                  <div class="rail-card-actions">
+                    <label for="add-emerald" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-emerald" class="story-link" tabindex="-1">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item" aria-hidden="true">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #b86b11; --dress-border: #5a0d18"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a href="#story-saffron" class="dress-qr-tag" tabindex="-1">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-saffron"
+                    alt=""
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Sacred Festive</span>
+                  <h3>Saffron Marigold</h3>
+                  <p>₹36,000</p>
+                  <div class="rail-card-actions">
+                    <label for="add-saffron" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-saffron" class="story-link" tabindex="-1">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item" aria-hidden="true">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #123456; --dress-border: #d4af37"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a href="#story-peacock" class="dress-qr-tag" tabindex="-1">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-peacock"
+                    alt=""
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Temple Motif</span>
+                  <h3>Royal Mayil Blue</h3>
+                  <p>₹44,000</p>
+                  <div class="rail-card-actions">
+                    <label for="add-peacock" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-peacock" class="story-link" tabindex="-1">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item" aria-hidden="true">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #6b1d4a; --dress-border: #e8d48b"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a href="#story-lotus" class="dress-qr-tag" tabindex="-1">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-lotus"
+                    alt=""
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Bridal Trousseau</span>
+                  <h3>Kamala Magenta</h3>
+                  <p>₹46,500</p>
+                  <div class="rail-card-actions">
+                    <label for="add-lotus" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-lotus" class="story-link" tabindex="-1">Read Story</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garment-item" aria-hidden="true">
+                <div class="hanger-hook"></div>
+                <div class="hanger-shoulders"></div>
+                <div
+                  class="dress-silhouette"
+                  style="--dress-body: #a88f63; --dress-border: #7a1717"
+                >
+                  <div class="dress-pallu"></div>
+                  <div class="dress-waist"></div>
+                  <div class="dress-border"></div>
+                </div>
+                <a href="#story-ivory" class="dress-qr-tag" tabindex="-1">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-ivory"
+                    alt=""
+                  />
+                  <span>SCAN STORY</span>
+                </a>
+                <div class="garment-tag">
+                  <span>Temple Morning</span>
+                  <h3>Kasavu Ivory Gold</h3>
+                  <p>₹38,000</p>
+                  <div class="rail-card-actions">
+                    <label for="add-ivory" class="add-trolley-label">
+                      <span class="txt-add">Add to Trolley</span>
+                      <span class="txt-added">✓ In Trolley</span>
+                    </label>
+                    <a href="#story-ivory" class="story-link" tabindex="-1">Read Story</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
 
-        <div class="rail-viewport">
-          <div class="rail-track">
-            <!-- Set 1 (6 dresses) -->
-            <article class="garment-item">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #800020; --dress-border: #d4af37"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Bridal Muhurtham</span>
-                <h3>Koorai Crimson</h3>
-                <p>₹48,500</p>
-                <div class="rail-card-actions">
-                  <label for="add-koorai" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-koorai" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #0b3b2e; --dress-border: #e8d48b"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Evening Reception</span>
-                <h3>Midnight Emerald</h3>
-                <p>₹42,000</p>
-                <div class="rail-card-actions">
-                  <label for="add-emerald" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-emerald" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #b86b11; --dress-border: #5a0d18"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Sacred Festive</span>
-                <h3>Saffron Marigold</h3>
-                <p>₹36,000</p>
-                <div class="rail-card-actions">
-                  <label for="add-saffron" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-saffron" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #123456; --dress-border: #d4af37"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Temple Motif</span>
-                <h3>Royal Mayil Blue</h3>
-                <p>₹44,000</p>
-                <div class="rail-card-actions">
-                  <label for="add-peacock" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-peacock" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #6b1d4a; --dress-border: #e8d48b"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Bridal Trousseau</span>
-                <h3>Kamala Magenta</h3>
-                <p>₹46,500</p>
-                <div class="rail-card-actions">
-                  <label for="add-lotus" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-lotus" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #a88f63; --dress-border: #7a1717"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Temple Morning</span>
-                <h3>Kasavu Ivory Gold</h3>
-                <p>₹38,000</p>
-                <div class="rail-card-actions">
-                  <label for="add-ivory" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-ivory" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Set 2 (duplicate for seamless infinite rail loop) -->
-            <article class="garment-item" aria-hidden="true">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #800020; --dress-border: #d4af37"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Bridal Muhurtham</span>
-                <h3>Koorai Crimson</h3>
-                <p>₹48,500</p>
-                <div class="rail-card-actions">
-                  <label for="add-koorai" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-koorai" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item" aria-hidden="true">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #0b3b2e; --dress-border: #e8d48b"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Evening Reception</span>
-                <h3>Midnight Emerald</h3>
-                <p>₹42,000</p>
-                <div class="rail-card-actions">
-                  <label for="add-emerald" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-emerald" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item" aria-hidden="true">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #b86b11; --dress-border: #5a0d18"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Sacred Festive</span>
-                <h3>Saffron Marigold</h3>
-                <p>₹36,000</p>
-                <div class="rail-card-actions">
-                  <label for="add-saffron" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-saffron" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item" aria-hidden="true">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #123456; --dress-border: #d4af37"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Temple Motif</span>
-                <h3>Royal Mayil Blue</h3>
-                <p>₹44,000</p>
-                <div class="rail-card-actions">
-                  <label for="add-peacock" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-peacock" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item" aria-hidden="true">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #6b1d4a; --dress-border: #e8d48b"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Bridal Trousseau</span>
-                <h3>Kamala Magenta</h3>
-                <p>₹46,500</p>
-                <div class="rail-card-actions">
-                  <label for="add-lotus" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-lotus" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="garment-item" aria-hidden="true">
-              <div class="hanger-hook"></div>
-              <div class="hanger-shoulders"></div>
-              <div
-                class="dress-silhouette"
-                style="--dress-body: #a88f63; --dress-border: #7a1717"
-              >
-                <div class="dress-pallu"></div>
-                <div class="dress-waist"></div>
-                <div class="dress-border"></div>
-              </div>
-              <div class="floor-shadow"></div>
-              <div class="garment-tag">
-                <span>Temple Morning</span>
-                <h3>Kasavu Ivory Gold</h3>
-                <p>₹38,000</p>
-                <div class="rail-card-actions">
-                  <label for="add-ivory" class="add-trolley-label">
-                    <span class="txt-add">Add to Trolley</span>
-                    <span class="txt-added">✓ In Trolley</span>
-                  </label>
-                  <a href="#detail-ivory" class="inspect-link">Inspect</a>
-                </div>
-              </div>
-            </article>
+        <!-- Trolley Caster Wheels -->
+        <div class="trolley-wheels" aria-hidden="true">
+          <div class="wheel-pair">
+            <div class="trolley-wheel"></div>
+            <div class="trolley-wheel"></div>
+          </div>
+          <div class="wheel-pair">
+            <div class="trolley-wheel"></div>
+            <div class="trolley-wheel"></div>
           </div>
         </div>
       </section>
 
-      <!-- PURE CSS FILTERABLE LOOKBOOK -->
-      <section id="lookbook" class="lookbook-section">
+      <!-- USER STORIES ARCHIVE -->
+      <section id="stories" class="stories-section">
         <div class="section-head">
-          <span class="eyebrow">CSS-Only Collection Filter</span>
+          <span class="eyebrow">QR-Linked Wearer &amp; Weaver Chronicles</span>
           <h2>
-            Explore the <span>Weave</span> Archive
+            Stories Woven in <span>Silk</span>
           </h2>
           <p>
-            Filter editions by occasion and add them directly to your CSS
-            Trolley—zero JavaScript.
+            Every saree carries a QR tag linking to the memory of the artisan
+            who wove it and the woman who wore it.
           </p>
         </div>
 
@@ -415,25 +521,34 @@
         />
 
         <div class="filter-tabs">
-          <label for="filter-all">All Weaves</label>
+          <label for="filter-all">All Stories</label>
           <label for="filter-bridal">Bridal</label>
           <label for="filter-temple">Temple</label>
           <label for="filter-festive">Festive</label>
         </div>
 
-        <div class="lookbook-grid">
-          <article class="lookbook-card" data-cat="bridal">
+        <div class="stories-grid">
+          <article class="story-card" data-cat="bridal">
             <div>
-              <div
-                class="swatch-bar"
-                style="background: linear-gradient(90deg, #800020 75%, #d4af37 75%)"
-              ></div>
-              <span class="cat-label">Bridal Muhurtham</span>
-              <h3>Koorai Crimson</h3>
-              <p>
-                Traditional bridal vermilion mulberry silk with a wide korvai
-                temple border in 24K gold zari.
+              <div class="story-card-top">
+                <div>
+                  <span class="cat-label">Bridal Muhurtham</span>
+                  <h3>Koorai Crimson</h3>
+                </div>
+                <a href="#story-koorai" class="card-qr">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-koorai"
+                    alt="QR code for Koorai Crimson story"
+                  />
+                  <span>SCAN QR</span>
+                </a>
+              </div>
+              <p class="story-quote">
+                “My grandmother and I visited Master Weaver Natarajan’s loom in
+                Kanchipuram. Watching the crimson warp meet 24K gold zari made
+                my wedding morning feel timeless.”
               </p>
+              <p class="story-author">— Ananya R., Chennai</p>
             </div>
             <div class="card-foot">
               <strong>₹48,500</strong>
@@ -442,23 +557,32 @@
                   <span class="txt-add">Add to Trolley</span>
                   <span class="txt-added">✓ In Trolley</span>
                 </label>
-                <a href="#detail-koorai" class="inspect-link">Inspect</a>
+                <a href="#story-koorai" class="story-link">Full Story</a>
               </div>
             </div>
           </article>
 
-          <article class="lookbook-card" data-cat="festive">
+          <article class="story-card" data-cat="festive">
             <div>
-              <div
-                class="swatch-bar"
-                style="background: linear-gradient(90deg, #0b3b2e 75%, #e8d48b 75%)"
-              ></div>
-              <span class="cat-label">Evening Reception</span>
-              <h3>Midnight Emerald</h3>
-              <p>
-                Deep forest-emerald silk illuminated by antique gold floral
-                buttas and peacock borders.
+              <div class="story-card-top">
+                <div>
+                  <span class="cat-label">Evening Reception</span>
+                  <h3>Midnight Emerald</h3>
+                </div>
+                <a href="#story-emerald" class="card-qr">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-emerald"
+                    alt="QR code for Midnight Emerald story"
+                  />
+                  <span>SCAN QR</span>
+                </a>
+              </div>
+              <p class="story-quote">
+                “Under evening chandeliers, the antique gold peacock motifs on
+                emerald silk shimmered like temple lamps. Guests kept asking
+                for the QR tag to read its loom history.”
               </p>
+              <p class="story-author">— Divya K., Bengaluru</p>
             </div>
             <div class="card-foot">
               <strong>₹42,000</strong>
@@ -467,23 +591,32 @@
                   <span class="txt-add">Add to Trolley</span>
                   <span class="txt-added">✓ In Trolley</span>
                 </label>
-                <a href="#detail-emerald" class="inspect-link">Inspect</a>
+                <a href="#story-emerald" class="story-link">Full Story</a>
               </div>
             </div>
           </article>
 
-          <article class="lookbook-card" data-cat="festive">
+          <article class="story-card" data-cat="festive">
             <div>
-              <div
-                class="swatch-bar"
-                style="background: linear-gradient(90deg, #b86b11 75%, #5a0d18 75%)"
-              ></div>
-              <span class="cat-label">Sacred Festive</span>
-              <h3>Saffron Marigold</h3>
-              <p>
-                Turmeric-gold silk paired with a contrasting maroon gopuram
-                border for morning ceremonies.
+              <div class="story-card-top">
+                <div>
+                  <span class="cat-label">Sacred Festive</span>
+                  <h3>Saffron Marigold</h3>
+                </div>
+                <a href="#story-saffron" class="card-qr">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-saffron"
+                    alt="QR code for Saffron Marigold story"
+                  />
+                  <span>SCAN QR</span>
+                </a>
+              </div>
+              <p class="story-quote">
+                “Worn for our first Pongal at home—the turmeric-gold silk and
+                maroon gopuram border felt like carrying sunlight and tradition
+                together.”
               </p>
+              <p class="story-author">— Meenakshi V., Madurai</p>
             </div>
             <div class="card-foot">
               <strong>₹36,000</strong>
@@ -492,23 +625,32 @@
                   <span class="txt-add">Add to Trolley</span>
                   <span class="txt-added">✓ In Trolley</span>
                 </label>
-                <a href="#detail-saffron" class="inspect-link">Inspect</a>
+                <a href="#story-saffron" class="story-link">Full Story</a>
               </div>
             </div>
           </article>
 
-          <article class="lookbook-card" data-cat="temple">
+          <article class="story-card" data-cat="temple">
             <div>
-              <div
-                class="swatch-bar"
-                style="background: linear-gradient(90deg, #123456 75%, #d4af37 75%)"
-              ></div>
-              <span class="cat-label">Temple Motif</span>
-              <h3>Royal Mayil Blue</h3>
-              <p>
-                Peacock-indigo silk featuring Rudraksha bead borders and raised
-                gold chakra medallions.
+              <div class="story-card-top">
+                <div>
+                  <span class="cat-label">Temple Motif</span>
+                  <h3>Royal Mayil Blue</h3>
+                </div>
+                <a href="#story-peacock" class="card-qr">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-peacock"
+                    alt="QR code for Royal Mayil Blue story"
+                  />
+                  <span>SCAN QR</span>
+                </a>
+              </div>
+              <p class="story-quote">
+                “As a classical Bharatanatyam dancer, the Rudraksha border and
+                peacock blue pleats moved effortlessly on stage during my
+                arangetram.”
               </p>
+              <p class="story-author">— Shruti N., Coimbatore</p>
             </div>
             <div class="card-foot">
               <strong>₹44,000</strong>
@@ -517,23 +659,32 @@
                   <span class="txt-add">Add to Trolley</span>
                   <span class="txt-added">✓ In Trolley</span>
                 </label>
-                <a href="#detail-peacock" class="inspect-link">Inspect</a>
+                <a href="#story-peacock" class="story-link">Full Story</a>
               </div>
             </div>
           </article>
 
-          <article class="lookbook-card" data-cat="bridal">
+          <article class="story-card" data-cat="bridal">
             <div>
-              <div
-                class="swatch-bar"
-                style="background: linear-gradient(90deg, #6b1d4a 75%, #e8d48b 75%)"
-              ></div>
-              <span class="cat-label">Bridal Trousseau</span>
-              <h3>Kamala Magenta</h3>
-              <p>
-                Rich lotus-magenta silk woven on three-shuttle pit looms with
-                lotus-vine zari motifs.
+              <div class="story-card-top">
+                <div>
+                  <span class="cat-label">Bridal Trousseau</span>
+                  <h3>Kamala Magenta</h3>
+                </div>
+                <a href="#story-lotus" class="card-qr">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-lotus"
+                    alt="QR code for Kamala Magenta story"
+                  />
+                  <span>SCAN QR</span>
+                </a>
+              </div>
+              <p class="story-quote">
+                “Three-shuttle korvai weaving took 32 days for my trousseau.
+                Every lotus vine in gold reminds me of the patience of the
+                artisans.”
               </p>
+              <p class="story-author">— Kavya S., Hyderabad</p>
             </div>
             <div class="card-foot">
               <strong>₹46,500</strong>
@@ -542,23 +693,32 @@
                   <span class="txt-add">Add to Trolley</span>
                   <span class="txt-added">✓ In Trolley</span>
                 </label>
-                <a href="#detail-lotus" class="inspect-link">Inspect</a>
+                <a href="#story-lotus" class="story-link">Full Story</a>
               </div>
             </div>
           </article>
 
-          <article class="lookbook-card" data-cat="temple">
+          <article class="story-card" data-cat="temple">
             <div>
-              <div
-                class="swatch-bar"
-                style="background: linear-gradient(90deg, #a88f63 75%, #7a1717 75%)"
-              ></div>
-              <span class="cat-label">Temple Morning</span>
-              <h3>Kasavu Ivory Gold</h3>
-              <p>
-                Warm champagne-ivory silk framed by a classic temple-red
-                border and golden zari checks.
+              <div class="story-card-top">
+                <div>
+                  <span class="cat-label">Temple Morning</span>
+                  <h3>Kasavu Ivory Gold</h3>
+                </div>
+                <a href="#story-ivory" class="card-qr">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-ivory"
+                    alt="QR code for Kasavu Ivory Gold story"
+                  />
+                  <span>SCAN QR</span>
+                </a>
+              </div>
+              <p class="story-quote">
+                “Quiet, luminous ivory silk with a classic temple-red border—my
+                mother gifted me this heirloom for my daughter’s naming
+                ceremony.”
               </p>
+              <p class="story-author">— Lakshmi P., Kochi</p>
             </div>
             <div class="card-foot">
               <strong>₹38,000</strong>
@@ -567,7 +727,7 @@
                   <span class="txt-add">Add to Trolley</span>
                   <span class="txt-added">✓ In Trolley</span>
                 </label>
-                <a href="#detail-ivory" class="inspect-link">Inspect</a>
+                <a href="#story-ivory" class="story-link">Full Story</a>
               </div>
             </div>
           </article>
@@ -586,7 +746,7 @@
 
           <p class="trolley-empty">
             Your trolley is empty. Click <strong>Add to Trolley</strong> on any
-            dress on the brass rail or lookbook.
+            dress on the hanger trolley.
           </p>
 
           <ul class="trolley-list">
@@ -643,21 +803,29 @@
       </aside>
     </div>
 
-    <!-- PURE CSS :TARGET MODALS -->
-    <div id="detail-koorai" class="css-modal">
+    <!-- PURE CSS :TARGET USER STORY MODALS (OPENED BY SCANNING OR CLICKING QR) -->
+    <div id="story-koorai" class="css-modal">
       <div class="css-modal-box">
-        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
-        <span class="eyebrow">Bridal Muhurtham • ₹48,500</span>
-        <h3>Koorai Crimson</h3>
-        <p>
-          Woven over 35 days in Kanchipuram with three-ply mulberry silk and
-          authentic silver-core 24K gold zari.
+        <a href="#trolley-rail" class="css-modal-close" aria-label="Close">×</a>
+        <div class="modal-header-row">
+          <div class="modal-qr">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-koorai"
+              alt="QR code for Koorai Crimson"
+            />
+          </div>
+          <div>
+            <span class="eyebrow">User Story • Bridal Muhurtham</span>
+            <h3>Koorai Crimson</h3>
+            <strong style="color: var(--gold)">₹48,500</strong>
+          </div>
+        </div>
+        <p class="story-narrative">
+          “My grandmother and I visited Master Weaver Natarajan’s loom in
+          Kanchipuram. Watching the crimson warp meet 24K gold zari over 35
+          days made my wedding morning feel timeless. Scanning this tag lets my
+          daughter read how our saree began.” — <strong>Ananya R., Chennai</strong>
         </p>
-        <ul class="spec-list">
-          <li><strong>Body Shade:</strong> Deep Vermilion Crimson (#800020)</li>
-          <li><strong>Border:</strong> Stepped Gopuram Korvai (#D4AF37)</li>
-          <li><strong>Certification:</strong> Silk Mark &amp; Handloom Mark</li>
-        </ul>
         <div class="modal-actions">
           <label for="add-koorai" class="add-trolley-label">
             <span class="txt-add">Add to Trolley</span>
@@ -668,20 +836,27 @@
       </div>
     </div>
 
-    <div id="detail-emerald" class="css-modal">
+    <div id="story-emerald" class="css-modal">
       <div class="css-modal-box">
-        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
-        <span class="eyebrow">Evening Reception • ₹42,000</span>
-        <h3>Midnight Emerald</h3>
-        <p>
-          Lustrous forest-emerald silk adorned with antique zari floral buttas
-          and a sculpted peacock pallu.
+        <a href="#trolley-rail" class="css-modal-close" aria-label="Close">×</a>
+        <div class="modal-header-row">
+          <div class="modal-qr">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-emerald"
+              alt="QR code for Midnight Emerald"
+            />
+          </div>
+          <div>
+            <span class="eyebrow">User Story • Evening Reception</span>
+            <h3>Midnight Emerald</h3>
+            <strong style="color: var(--gold)">₹42,000</strong>
+          </div>
+        </div>
+        <p class="story-narrative">
+          “Under evening chandeliers, the antique gold peacock motifs on
+          emerald silk shimmered like temple lamps. Guests scanned the QR tag
+          on my pallu to discover the 28-day handloom story.” — <strong>Divya K., Bengaluru</strong>
         </p>
-        <ul class="spec-list">
-          <li><strong>Body Shade:</strong> Midnight Emerald (#0B3B2E)</li>
-          <li><strong>Border:</strong> Antique Gold Mayil (#E8D48B)</li>
-          <li><strong>Loom Time:</strong> 28 Days on Throw-Shuttle Loom</li>
-        </ul>
         <div class="modal-actions">
           <label for="add-emerald" class="add-trolley-label">
             <span class="txt-add">Add to Trolley</span>
@@ -692,20 +867,26 @@
       </div>
     </div>
 
-    <div id="detail-saffron" class="css-modal">
+    <div id="story-saffron" class="css-modal">
       <div class="css-modal-box">
-        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
-        <span class="eyebrow">Sacred Festive • ₹36,000</span>
-        <h3>Saffron Marigold</h3>
-        <p>
-          Auspicious turmeric-saffron silk contrasted with a royal maroon
-          korvai border for temple mornings.
+        <a href="#trolley-rail" class="css-modal-close" aria-label="Close">×</a>
+        <div class="modal-header-row">
+          <div class="modal-qr">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-saffron"
+              alt="QR code for Saffron Marigold"
+            />
+          </div>
+          <div>
+            <span class="eyebrow">User Story • Sacred Festive</span>
+            <h3>Saffron Marigold</h3>
+            <strong style="color: var(--gold)">₹36,000</strong>
+          </div>
+        </div>
+        <p class="story-narrative">
+          “Worn for our first Pongal at home—the turmeric-gold silk and maroon
+          gopuram border felt like carrying sunlight and tradition together.” — <strong>Meenakshi V., Madurai</strong>
         </p>
-        <ul class="spec-list">
-          <li><strong>Body Shade:</strong> Saffron Marigold (#B86B11)</li>
-          <li><strong>Border:</strong> Royal Maroon Temple (#5A0D18)</li>
-          <li><strong>Warp:</strong> 20/22 Denier Twisted Mulberry Silk</li>
-        </ul>
         <div class="modal-actions">
           <label for="add-saffron" class="add-trolley-label">
             <span class="txt-add">Add to Trolley</span>
@@ -716,20 +897,26 @@
       </div>
     </div>
 
-    <div id="detail-peacock" class="css-modal">
+    <div id="story-peacock" class="css-modal">
       <div class="css-modal-box">
-        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
-        <span class="eyebrow">Temple Motif • ₹44,000</span>
-        <h3>Royal Mayil Blue</h3>
-        <p>
-          Inspired by Dravidian temple carvings, combining deep peacock blue
-          with Rudraksha and Yali zari borders.
+        <a href="#trolley-rail" class="css-modal-close" aria-label="Close">×</a>
+        <div class="modal-header-row">
+          <div class="modal-qr">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-peacock"
+              alt="QR code for Royal Mayil Blue"
+            />
+          </div>
+          <div>
+            <span class="eyebrow">User Story • Temple Motif</span>
+            <h3>Royal Mayil Blue</h3>
+            <strong style="color: var(--gold)">₹44,000</strong>
+          </div>
+        </div>
+        <p class="story-narrative">
+          “As a classical Bharatanatyam dancer, the Rudraksha border and peacock
+          blue pleats moved effortlessly on stage during my arangetram.” — <strong>Shruti N., Coimbatore</strong>
         </p>
-        <ul class="spec-list">
-          <li><strong>Body Shade:</strong> Royal Peacock Blue (#123456)</li>
-          <li><strong>Border:</strong> 24K Gold Yali &amp; Rudraksha (#D4AF37)</li>
-          <li><strong>Loom Time:</strong> 30 Days</li>
-        </ul>
         <div class="modal-actions">
           <label for="add-peacock" class="add-trolley-label">
             <span class="txt-add">Add to Trolley</span>
@@ -740,20 +927,27 @@
       </div>
     </div>
 
-    <div id="detail-lotus" class="css-modal">
+    <div id="story-lotus" class="css-modal">
       <div class="css-modal-box">
-        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
-        <span class="eyebrow">Bridal Trousseau • ₹46,500</span>
-        <h3>Kamala Magenta</h3>
-        <p>
-          Radiant lotus-magenta Kanjeevaram woven with delicate gold lotus-vine
-          motifs across the pleats.
+        <a href="#trolley-rail" class="css-modal-close" aria-label="Close">×</a>
+        <div class="modal-header-row">
+          <div class="modal-qr">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-lotus"
+              alt="QR code for Kamala Magenta"
+            />
+          </div>
+          <div>
+            <span class="eyebrow">User Story • Bridal Trousseau</span>
+            <h3>Kamala Magenta</h3>
+            <strong style="color: var(--gold)">₹46,500</strong>
+          </div>
+        </div>
+        <p class="story-narrative">
+          “Three-shuttle korvai weaving took 32 days for my trousseau. Every
+          lotus vine in gold reminds me of the patience of Kanchipuram
+          artisans.” — <strong>Kavya S., Hyderabad</strong>
         </p>
-        <ul class="spec-list">
-          <li><strong>Body Shade:</strong> Kamala Magenta (#6B1D4A)</li>
-          <li><strong>Border:</strong> Champagne Gold Zari (#E8D48B)</li>
-          <li><strong>Weave:</strong> Three-Shuttle Interlocked Korvai</li>
-        </ul>
         <div class="modal-actions">
           <label for="add-lotus" class="add-trolley-label">
             <span class="txt-add">Add to Trolley</span>
@@ -764,20 +958,26 @@
       </div>
     </div>
 
-    <div id="detail-ivory" class="css-modal">
+    <div id="story-ivory" class="css-modal">
       <div class="css-modal-box">
-        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
-        <span class="eyebrow">Temple Morning • ₹38,000</span>
-        <h3>Kasavu Ivory Gold</h3>
-        <p>
-          Timeless ivory-gold silk framed by a classic temple-crimson border
-          for serene morning rituals.
+        <a href="#trolley-rail" class="css-modal-close" aria-label="Close">×</a>
+        <div class="modal-header-row">
+          <div class="modal-qr">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=140B07&bgcolor=F5EAD8&data=https://rishikapilesh-gif.github.io/STYLE-RACK/rail-atelier.html%23story-ivory"
+              alt="QR code for Kasavu Ivory Gold"
+            />
+          </div>
+          <div>
+            <span class="eyebrow">User Story • Temple Morning</span>
+            <h3>Kasavu Ivory Gold</h3>
+            <strong style="color: var(--gold)">₹38,000</strong>
+          </div>
+        </div>
+        <p class="story-narrative">
+          “Quiet, luminous ivory silk with a classic temple-red border—my mother
+          gifted me this heirloom for my daughter’s naming ceremony.” — <strong>Lakshmi P., Kochi</strong>
         </p>
-        <ul class="spec-list">
-          <li><strong>Body Shade:</strong> Warm Ivory Gold (#A88F63)</li>
-          <li><strong>Border:</strong> Temple Crimson (#7A1717)</li>
-          <li><strong>Certification:</strong> Pure Handloom Silk</li>
-        </ul>
         <div class="modal-actions">
           <label for="add-ivory" class="add-trolley-label">
             <span class="txt-add">Add to Trolley</span>
@@ -790,7 +990,7 @@
 
     <footer class="rail-footer">
       <p>
-        StyleRack Heritage Weaves • Pure HTML5 &amp; CSS3 Style Rail &amp; Trolley
+        StyleRack Heritage Weaves • Pure HTML5 &amp; CSS3 Hanger Trolley &amp; QR Stories
       </p>
     </footer>
   </body>
