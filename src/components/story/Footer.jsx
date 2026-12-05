@@ -29,6 +29,7 @@ export default function Footer() {
           <h3>Atelier</h3>
           <a href="#customizer">Saree Customizer</a>
           <a href="#temple-3d">3D Temple Showcase</a>
+          <a href="/rail-atelier.html">Style Rail (HTML/CSS)</a>
           <a href="#top">Back to Top</a>
         </div>
       </div>

@@ -1,0 +1,1000 @@
+/* ============================================================
+   STYLERACK — PURE HTML & CSS HERITAGE RAIL & TROLLEY
+   Zero JavaScript • Pure CSS Counters, :checked Trolley & 3D Rail
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #1a0f0a;
+  --secondary: #2a1a10;
+  --gold: #c9a227;
+  --light-gold: #e8d48b;
+  --cream: #f5ead8;
+  --muted: #b8a88a;
+  --border: rgba(201, 162, 39, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+  counter-reset: trolley;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   PURE CSS TROLLEY STATE INPUTS & COUNTER
+   ============================================================ */
+
+.trolley-check,
+.trolley-toggle-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.trolley-check:checked {
+  counter-increment: trolley;
+}
+
+.trolley-count::after {
+  content: counter(trolley);
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+
+.rail-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: rgba(26, 15, 10, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+
+.rail-logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.rail-logo span {
+  color: var(--gold);
+}
+
+.rail-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 13px;
+}
+
+.rail-nav-links a {
+  transition: color 0.25s ease;
+}
+
+.rail-nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trolley-btn {
+  padding: 9px 16px;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  transition: background 0.25s ease;
+}
+
+.trolley-btn:hover {
+  background: var(--light-gold);
+}
+
+.rail-back-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--gold);
+  color: var(--light-gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: all 0.25s ease;
+}
+
+.rail-back-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* ============================================================
+   HEADER & ANIMATED MANDALA HALO
+   ============================================================ */
+
+.rail-hero {
+  position: relative;
+  text-align: center;
+  padding: 58px 7% 40px;
+  background: radial-gradient(circle at 50% 25%, #2f1b11 0%, var(--bg) 72%);
+  overflow: hidden;
+}
+
+.mandala-halo {
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spinSlow 18s linear infinite;
+}
+
+.mandala-halo::before {
+  content: '☸';
+  font-size: 38px;
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(201, 162, 39, 0.55);
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.rail-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5.5vw, 68px);
+  font-weight: 500;
+  margin: 12px 0 14px;
+  line-height: 1.08;
+}
+
+.rail-hero h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.rail-hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.shuttle-divider {
+  position: relative;
+  width: min(520px, 85%);
+  height: 2px;
+  margin: 28px auto 0;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.shuttle-divider::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 36px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--light-gold));
+  box-shadow: 0 0 14px var(--gold);
+  animation: shuttleGlide 3s ease-in-out infinite alternate;
+}
+
+/* ============================================================
+   THE BRASS GARMENT RAIL (REALISTIC DRESSES ON THE RAIL)
+   ============================================================ */
+
+.rail-stage {
+  position: relative;
+  padding: 42px 0 60px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 39, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, #21130c 50%, var(--bg) 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.rail-hint {
+  text-align: center;
+  color: var(--light-gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+/* Gleaming horizontal brass rod with end finials */
+.rail-bar-wrap {
+  position: relative;
+  width: 100%;
+  height: 18px;
+}
+
+.rail-bar {
+  width: 100%;
+  height: 11px;
+  background: linear-gradient(
+    180deg,
+    #fff0a8 0%,
+    #d4af37 40%,
+    #5f440c 82%,
+    #c9a227 100%
+  );
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(201, 162, 39, 0.35);
+}
+
+.rail-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 4px 0 32px;
+}
+
+.rail-track {
+  display: flex;
+  gap: 50px;
+  width: max-content;
+  padding: 0 25px;
+  animation: railConveyor 20s linear infinite;
+}
+
+.rail-viewport:hover .rail-track {
+  animation-play-state: paused;
+}
+
+.garment-item {
+  position: relative;
+  width: 215px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: garmentSway 3.6s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.garment-item:nth-child(even) {
+  animation-delay: -1.8s;
+}
+
+.garment-item:hover {
+  animation-play-state: paused;
+  transform: translateY(-10px) scale(1.06);
+  z-index: 10;
+}
+
+/* Realistic Brass Hanger Hook, Collar & Shoulders */
+.hanger-hook {
+  width: 16px;
+  height: 22px;
+  border: 3px solid var(--light-gold);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  margin-top: -10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hanger-shoulders {
+  width: 126px;
+  height: 20px;
+  border-top: 5px solid var(--gold);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-radius: 50% 50% 0 0;
+  margin-top: -2px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* Realistic Multi-layered Silk Saree & Bodice Silhouette */
+.dress-silhouette {
+  position: relative;
+  width: 156px;
+  height: 265px;
+  margin-top: -6px;
+  border-radius: 22px 22px 10px 10px;
+  clip-path: polygon(
+    22% 0%,
+    38% 6%,
+    62% 6%,
+    78% 0%,
+    94% 22%,
+    100% 100%,
+    0% 100%,
+    6% 22%
+  );
+  background-color: var(--dress-body, #800020);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.1) 0px,
+      rgba(255, 255, 255, 0.1) 5px,
+      rgba(0, 0, 0, 0.28) 5px,
+      rgba(0, 0, 0, 0.28) 13px
+    ),
+    radial-gradient(circle at 50% 20%, rgba(255, 240, 200, 0.18), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.45));
+  box-shadow: 0 26px 40px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+
+/* Waist Zari Belt / Oddiyanam Fold */
+.dress-waist {
+  position: absolute;
+  top: 86px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(90deg, #8b6914, var(--light-gold), #8b6914);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Diagonal Pallu Sash */
+.dress-pallu {
+  position: absolute;
+  top: -12px;
+  left: 14%;
+  width: 46%;
+  height: 118%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(0, 0, 0, 0.22)
+  );
+  border-right: 4px solid var(--dress-border, #d4af37);
+  transform: skewX(-11deg);
+}
+
+/* Korvai Zari Bottom Border + Temple Zigzag */
+.dress-border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--dress-border, #d4af37) 0px,
+      var(--dress-border, #d4af37) 7px,
+      rgba(26, 15, 10, 0.4) 7px,
+      rgba(26, 15, 10, 0.4) 11px
+    );
+  border-top: 2px solid var(--light-gold);
+}
+
+.dress-silhouette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(232, 212, 139, 0.34) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: zariShimmer 3.8s ease-in-out infinite;
+}
+
+/* Realistic Floor Shadow under hanging dress */
+.floor-shadow {
+  width: 120px;
+  height: 14px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75), transparent 70%);
+}
+
+.garment-tag {
+  margin-top: 10px;
+  text-align: center;
+  padding: 12px;
+  background: rgba(42, 26, 16, 0.92);
+  border: 1px solid var(--border);
+  width: 100%;
+  transition: border-color 0.25s ease;
+}
+
+.garment-item:hover .garment-tag {
+  border-color: var(--gold);
+}
+
+.garment-tag span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.garment-tag h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--cream);
+  margin: 4px 0;
+}
+
+.garment-tag p {
+  font-size: 12px;
+  color: var(--light-gold);
+  margin-bottom: 10px;
+}
+
+.rail-card-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Pure CSS Add-to-Trolley Label Button */
+.add-trolley-label {
+  padding: 7px 12px;
+  border: 1px solid var(--gold);
+  color: var(--light-gold);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.add-trolley-label:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.add-trolley-label .txt-added {
+  display: none;
+}
+
+/* Flip label state when corresponding checkbox is checked */
+#add-koorai:checked ~ main label[for='add-koorai'],
+#add-emerald:checked ~ main label[for='add-emerald'],
+#add-saffron:checked ~ main label[for='add-saffron'],
+#add-peacock:checked ~ main label[for='add-peacock'],
+#add-lotus:checked ~ main label[for='add-lotus'],
+#add-ivory:checked ~ main label[for='add-ivory'],
+#add-koorai:checked ~ .css-modal label[for='add-koorai'],
+#add-emerald:checked ~ .css-modal label[for='add-emerald'],
+#add-saffron:checked ~ .css-modal label[for='add-saffron'],
+#add-peacock:checked ~ .css-modal label[for='add-peacock'],
+#add-lotus:checked ~ .css-modal label[for='add-lotus'],
+#add-ivory:checked ~ .css-modal label[for='add-ivory'] {
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+#add-koorai:checked ~ main label[for='add-koorai'] .txt-add,
+#add-emerald:checked ~ main label[for='add-emerald'] .txt-add,
+#add-saffron:checked ~ main label[for='add-saffron'] .txt-add,
+#add-peacock:checked ~ main label[for='add-peacock'] .txt-add,
+#add-lotus:checked ~ main label[for='add-lotus'] .txt-add,
+#add-ivory:checked ~ main label[for='add-ivory'] .txt-add,
+#add-koorai:checked ~ .css-modal label[for='add-koorai'] .txt-add,
+#add-emerald:checked ~ .css-modal label[for='add-emerald'] .txt-add,
+#add-saffron:checked ~ .css-modal label[for='add-saffron'] .txt-add,
+#add-peacock:checked ~ .css-modal label[for='add-peacock'] .txt-add,
+#add-lotus:checked ~ .css-modal label[for='add-lotus'] .txt-add,
+#add-ivory:checked ~ .css-modal label[for='add-ivory'] .txt-add {
+  display: none;
+}
+
+#add-koorai:checked ~ main label[for='add-koorai'] .txt-added,
+#add-emerald:checked ~ main label[for='add-emerald'] .txt-added,
+#add-saffron:checked ~ main label[for='add-saffron'] .txt-added,
+#add-peacock:checked ~ main label[for='add-peacock'] .txt-added,
+#add-lotus:checked ~ main label[for='add-lotus'] .txt-added,
+#add-ivory:checked ~ main label[for='add-ivory'] .txt-added,
+#add-koorai:checked ~ .css-modal label[for='add-koorai'] .txt-added,
+#add-emerald:checked ~ .css-modal label[for='add-emerald'] .txt-added,
+#add-saffron:checked ~ .css-modal label[for='add-saffron'] .txt-added,
+#add-peacock:checked ~ .css-modal label[for='add-peacock'] .txt-added,
+#add-lotus:checked ~ .css-modal label[for='add-lotus'] .txt-added,
+#add-ivory:checked ~ .css-modal label[for='add-ivory'] .txt-added {
+  display: inline;
+}
+
+/* ============================================================
+   PURE CSS FILTERABLE LOOKBOOK (RADIO + :CHECKED)
+   ============================================================ */
+
+.lookbook-section {
+  padding: 72px 7%;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.section-head h2 span {
+  color: var(--gold);
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.filter-radio {
+  display: none;
+}
+
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.filter-tabs label {
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-tabs label:hover {
+  border-color: var(--gold);
+  color: var(--cream);
+}
+
+#filter-all:checked ~ .filter-tabs label[for='filter-all'],
+#filter-bridal:checked ~ .filter-tabs label[for='filter-bridal'],
+#filter-temple:checked ~ .filter-tabs label[for='filter-temple'],
+#filter-festive:checked ~ .filter-tabs label[for='filter-festive'] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+#filter-bridal:checked ~ .lookbook-grid .lookbook-card:not([data-cat='bridal']),
+#filter-temple:checked ~ .lookbook-grid .lookbook-card:not([data-cat='temple']),
+#filter-festive:checked ~ .lookbook-grid .lookbook-card:not([data-cat='festive']) {
+  display: none;
+}
+
+.lookbook-card {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.lookbook-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.swatch-bar {
+  height: 10px;
+  width: 100%;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+
+.lookbook-card .cat-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.lookbook-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--light-gold);
+  margin: 8px 0 10px;
+}
+
+.lookbook-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.card-foot {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-foot strong {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.inspect-link {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  color: var(--cream);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.inspect-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ============================================================
+   PURE CSS SLIDE-OVER TROLLEY DRAWER
+   ============================================================ */
+
+.css-trolley-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(10, 5, 3, 0.78);
+  display: none;
+  justify-content: flex-end;
+}
+
+#trolley-toggle:checked ~ .css-trolley-backdrop {
+  display: flex;
+}
+
+.css-trolley-drawer {
+  width: min(410px, 94vw);
+  height: 100%;
+  background: #1a0f0a;
+  border-left: 1px solid var(--border);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: slideLeft 0.25s ease forwards;
+}
+
+.trolley-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+
+.trolley-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.trolley-close-btn {
+  font-size: 22px;
+  color: var(--cream);
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.trolley-list {
+  list-style: none;
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+.trolley-row {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+}
+
+#add-koorai:checked ~ .css-trolley-backdrop .row-koorai,
+#add-emerald:checked ~ .css-trolley-backdrop .row-emerald,
+#add-saffron:checked ~ .css-trolley-backdrop .row-saffron,
+#add-peacock:checked ~ .css-trolley-backdrop .row-peacock,
+#add-lotus:checked ~ .css-trolley-backdrop .row-lotus,
+#add-ivory:checked ~ .css-trolley-backdrop .row-ivory {
+  display: flex;
+}
+
+.trolley-empty {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+#add-koorai:checked ~ .css-trolley-backdrop .trolley-empty,
+#add-emerald:checked ~ .css-trolley-backdrop .trolley-empty,
+#add-saffron:checked ~ .css-trolley-backdrop .trolley-empty,
+#add-peacock:checked ~ .css-trolley-backdrop .trolley-empty,
+#add-lotus:checked ~ .css-trolley-backdrop .trolley-empty,
+#add-ivory:checked ~ .css-trolley-backdrop .trolley-empty {
+  display: none;
+}
+
+.row-info strong {
+  display: block;
+  font-size: 14px;
+  color: var(--cream);
+}
+
+.row-info span {
+  font-size: 12px;
+  color: var(--light-gold);
+}
+
+.row-remove {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.row-remove:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.trolley-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+/* ============================================================
+   PURE CSS :TARGET MODAL (ZERO JAVASCRIPT)
+   ============================================================ */
+
+.css-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 5, 3, 0.84);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.css-modal:target {
+  display: flex;
+  animation: fadeSlideIn 0.25s ease forwards;
+}
+
+.css-modal-box {
+  width: min(500px, 94vw);
+  background: var(--secondary);
+  border: 1px solid var(--gold);
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.css-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 22px;
+  color: var(--light-gold);
+  border: 1px solid var(--border);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.css-modal-close:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.css-modal-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--light-gold);
+  margin: 10px 0 12px;
+}
+
+.css-modal-box p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.spec-list {
+  list-style: none;
+  border-left: 2px solid var(--gold);
+  padding-left: 16px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--cream);
+}
+
+.spec-list li + li {
+  margin-top: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.rail-footer {
+  text-align: center;
+  padding: 36px 7%;
+  background: #100905;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ============================================================
+   CSS KEYFRAMES
+   ============================================================ */
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shuttleGlide {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 36px);
+  }
+}
+
+@keyframes railConveyor {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes garmentSway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes zariShimmer {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .lookbook-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .rail-nav-links {
+    display: none;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+  }
+}

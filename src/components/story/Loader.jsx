@@ -13,12 +13,12 @@ export default function Loader({ onComplete }) {
           setTimeout(() => {
             setVisible(false);
             onComplete?.();
-          }, 250);
+          }, 120);
           return 100;
         }
-        return prev + 10;
+        return prev + 20;
       });
-    }, 80);
+    }, 55);
 
     return () => clearInterval(interval);
   }, [onComplete]);

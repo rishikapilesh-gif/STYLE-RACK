@@ -30,7 +30,7 @@ const CEREMONIES = [
     price: "₹36,000",
     priceValue: 36000,
     image:
-      "https://images.unsplash.com/photo-1610030469668-8e9f641aaf41?w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1583391733981-8b530b760347?w=900&auto=format&fit=crop",
     description:
       "Luminous turmeric-gold body contrasted with a royal maroon border for auspicious mornings.",
   },

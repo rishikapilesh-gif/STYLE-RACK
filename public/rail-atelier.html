@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StyleRack | Heritage Style Rail &amp; Trolley (Pure HTML &amp; CSS)</title>
+    <link rel="stylesheet" href="rail-atelier.css" />
+  </head>
+  <body>
+    <!-- Pure CSS Trolley Checkboxes (Zero JavaScript) -->
+    <input type="checkbox" id="trolley-toggle" class="trolley-toggle-input" />
+    <input type="checkbox" id="add-koorai" class="trolley-check" />
+    <input type="checkbox" id="add-emerald" class="trolley-check" />
+    <input type="checkbox" id="add-saffron" class="trolley-check" />
+    <input type="checkbox" id="add-peacock" class="trolley-check" />
+    <input type="checkbox" id="add-lotus" class="trolley-check" />
+    <input type="checkbox" id="add-ivory" class="trolley-check" />
+
+    <header class="rail-nav">
+      <a href="#top" class="rail-logo">STYLE<span>RACK</span></a>
+      <nav class="rail-nav-links">
+        <a href="#rail">Dresses on the Rail</a>
+        <a href="#lookbook">Curated Lookbook</a>
+      </nav>
+      <div class="nav-actions">
+        <label for="trolley-toggle" class="trolley-btn">
+          Trolley (<span class="trolley-count"></span>)
+        </label>
+        <a href="/" class="rail-back-btn">3D Atelier</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="rail-hero">
+        <div class="mandala-halo" aria-hidden="true"></div>
+        <span class="eyebrow">Pure HTML5 &amp; CSS3 • Animated Brass Rail &amp; Trolley</span>
+        <h1>
+          Heirloom Drapes on the <span>Golden Rail</span>
+        </h1>
+        <p>
+          Silk sarees glide smoothly along our brass atelier rail—built
+          entirely with semantic HTML and CSS animations, realistic silk pleats,
+          and a pure CSS Trolley.
+        </p>
+        <div class="shuttle-divider" aria-hidden="true"></div>
+      </section>
+
+      <!-- DRESSES ON THE RAIL -->
+      <section id="rail" class="rail-stage">
+        <p class="rail-hint">
+          Hover over any dress to pause the rail • Click Add to Trolley or Inspect
+        </p>
+
+        <div class="rail-bar-wrap">
+          <div class="rail-bar"></div>
+        </div>
+
+        <div class="rail-viewport">
+          <div class="rail-track">
+            <!-- Set 1 (6 dresses) -->
+            <article class="garment-item">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #800020; --dress-border: #d4af37"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Bridal Muhurtham</span>
+                <h3>Koorai Crimson</h3>
+                <p>₹48,500</p>
+                <div class="rail-card-actions">
+                  <label for="add-koorai" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-koorai" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #0b3b2e; --dress-border: #e8d48b"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Evening Reception</span>
+                <h3>Midnight Emerald</h3>
+                <p>₹42,000</p>
+                <div class="rail-card-actions">
+                  <label for="add-emerald" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-emerald" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #b86b11; --dress-border: #5a0d18"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Sacred Festive</span>
+                <h3>Saffron Marigold</h3>
+                <p>₹36,000</p>
+                <div class="rail-card-actions">
+                  <label for="add-saffron" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-saffron" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #123456; --dress-border: #d4af37"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Temple Motif</span>
+                <h3>Royal Mayil Blue</h3>
+                <p>₹44,000</p>
+                <div class="rail-card-actions">
+                  <label for="add-peacock" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-peacock" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #6b1d4a; --dress-border: #e8d48b"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Bridal Trousseau</span>
+                <h3>Kamala Magenta</h3>
+                <p>₹46,500</p>
+                <div class="rail-card-actions">
+                  <label for="add-lotus" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-lotus" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #a88f63; --dress-border: #7a1717"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Temple Morning</span>
+                <h3>Kasavu Ivory Gold</h3>
+                <p>₹38,000</p>
+                <div class="rail-card-actions">
+                  <label for="add-ivory" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-ivory" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Set 2 (duplicate for seamless infinite rail loop) -->
+            <article class="garment-item" aria-hidden="true">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #800020; --dress-border: #d4af37"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Bridal Muhurtham</span>
+                <h3>Koorai Crimson</h3>
+                <p>₹48,500</p>
+                <div class="rail-card-actions">
+                  <label for="add-koorai" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-koorai" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item" aria-hidden="true">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #0b3b2e; --dress-border: #e8d48b"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Evening Reception</span>
+                <h3>Midnight Emerald</h3>
+                <p>₹42,000</p>
+                <div class="rail-card-actions">
+                  <label for="add-emerald" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-emerald" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item" aria-hidden="true">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #b86b11; --dress-border: #5a0d18"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Sacred Festive</span>
+                <h3>Saffron Marigold</h3>
+                <p>₹36,000</p>
+                <div class="rail-card-actions">
+                  <label for="add-saffron" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-saffron" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item" aria-hidden="true">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #123456; --dress-border: #d4af37"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Temple Motif</span>
+                <h3>Royal Mayil Blue</h3>
+                <p>₹44,000</p>
+                <div class="rail-card-actions">
+                  <label for="add-peacock" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-peacock" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item" aria-hidden="true">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #6b1d4a; --dress-border: #e8d48b"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Bridal Trousseau</span>
+                <h3>Kamala Magenta</h3>
+                <p>₹46,500</p>
+                <div class="rail-card-actions">
+                  <label for="add-lotus" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-lotus" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="garment-item" aria-hidden="true">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulders"></div>
+              <div
+                class="dress-silhouette"
+                style="--dress-body: #a88f63; --dress-border: #7a1717"
+              >
+                <div class="dress-pallu"></div>
+                <div class="dress-waist"></div>
+                <div class="dress-border"></div>
+              </div>
+              <div class="floor-shadow"></div>
+              <div class="garment-tag">
+                <span>Temple Morning</span>
+                <h3>Kasavu Ivory Gold</h3>
+                <p>₹38,000</p>
+                <div class="rail-card-actions">
+                  <label for="add-ivory" class="add-trolley-label">
+                    <span class="txt-add">Add to Trolley</span>
+                    <span class="txt-added">✓ In Trolley</span>
+                  </label>
+                  <a href="#detail-ivory" class="inspect-link">Inspect</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PURE CSS FILTERABLE LOOKBOOK -->
+      <section id="lookbook" class="lookbook-section">
+        <div class="section-head">
+          <span class="eyebrow">CSS-Only Collection Filter</span>
+          <h2>
+            Explore the <span>Weave</span> Archive
+          </h2>
+          <p>
+            Filter editions by occasion and add them directly to your CSS
+            Trolley—zero JavaScript.
+          </p>
+        </div>
+
+        <input
+          class="filter-radio"
+          type="radio"
+          name="weave-filter"
+          id="filter-all"
+          checked
+        />
+        <input
+          class="filter-radio"
+          type="radio"
+          name="weave-filter"
+          id="filter-bridal"
+        />
+        <input
+          class="filter-radio"
+          type="radio"
+          name="weave-filter"
+          id="filter-temple"
+        />
+        <input
+          class="filter-radio"
+          type="radio"
+          name="weave-filter"
+          id="filter-festive"
+        />
+
+        <div class="filter-tabs">
+          <label for="filter-all">All Weaves</label>
+          <label for="filter-bridal">Bridal</label>
+          <label for="filter-temple">Temple</label>
+          <label for="filter-festive">Festive</label>
+        </div>
+
+        <div class="lookbook-grid">
+          <article class="lookbook-card" data-cat="bridal">
+            <div>
+              <div
+                class="swatch-bar"
+                style="background: linear-gradient(90deg, #800020 75%, #d4af37 75%)"
+              ></div>
+              <span class="cat-label">Bridal Muhurtham</span>
+              <h3>Koorai Crimson</h3>
+              <p>
+                Traditional bridal vermilion mulberry silk with a wide korvai
+                temple border in 24K gold zari.
+              </p>
+            </div>
+            <div class="card-foot">
+              <strong>₹48,500</strong>
+              <div class="rail-card-actions">
+                <label for="add-koorai" class="add-trolley-label">
+                  <span class="txt-add">Add to Trolley</span>
+                  <span class="txt-added">✓ In Trolley</span>
+                </label>
+                <a href="#detail-koorai" class="inspect-link">Inspect</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lookbook-card" data-cat="festive">
+            <div>
+              <div
+                class="swatch-bar"
+                style="background: linear-gradient(90deg, #0b3b2e 75%, #e8d48b 75%)"
+              ></div>
+              <span class="cat-label">Evening Reception</span>
+              <h3>Midnight Emerald</h3>
+              <p>
+                Deep forest-emerald silk illuminated by antique gold floral
+                buttas and peacock borders.
+              </p>
+            </div>
+            <div class="card-foot">
+              <strong>₹42,000</strong>
+              <div class="rail-card-actions">
+                <label for="add-emerald" class="add-trolley-label">
+                  <span class="txt-add">Add to Trolley</span>
+                  <span class="txt-added">✓ In Trolley</span>
+                </label>
+                <a href="#detail-emerald" class="inspect-link">Inspect</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lookbook-card" data-cat="festive">
+            <div>
+              <div
+                class="swatch-bar"
+                style="background: linear-gradient(90deg, #b86b11 75%, #5a0d18 75%)"
+              ></div>
+              <span class="cat-label">Sacred Festive</span>
+              <h3>Saffron Marigold</h3>
+              <p>
+                Turmeric-gold silk paired with a contrasting maroon gopuram
+                border for morning ceremonies.
+              </p>
+            </div>
+            <div class="card-foot">
+              <strong>₹36,000</strong>
+              <div class="rail-card-actions">
+                <label for="add-saffron" class="add-trolley-label">
+                  <span class="txt-add">Add to Trolley</span>
+                  <span class="txt-added">✓ In Trolley</span>
+                </label>
+                <a href="#detail-saffron" class="inspect-link">Inspect</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lookbook-card" data-cat="temple">
+            <div>
+              <div
+                class="swatch-bar"
+                style="background: linear-gradient(90deg, #123456 75%, #d4af37 75%)"
+              ></div>
+              <span class="cat-label">Temple Motif</span>
+              <h3>Royal Mayil Blue</h3>
+              <p>
+                Peacock-indigo silk featuring Rudraksha bead borders and raised
+                gold chakra medallions.
+              </p>
+            </div>
+            <div class="card-foot">
+              <strong>₹44,000</strong>
+              <div class="rail-card-actions">
+                <label for="add-peacock" class="add-trolley-label">
+                  <span class="txt-add">Add to Trolley</span>
+                  <span class="txt-added">✓ In Trolley</span>
+                </label>
+                <a href="#detail-peacock" class="inspect-link">Inspect</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lookbook-card" data-cat="bridal">
+            <div>
+              <div
+                class="swatch-bar"
+                style="background: linear-gradient(90deg, #6b1d4a 75%, #e8d48b 75%)"
+              ></div>
+              <span class="cat-label">Bridal Trousseau</span>
+              <h3>Kamala Magenta</h3>
+              <p>
+                Rich lotus-magenta silk woven on three-shuttle pit looms with
+                lotus-vine zari motifs.
+              </p>
+            </div>
+            <div class="card-foot">
+              <strong>₹46,500</strong>
+              <div class="rail-card-actions">
+                <label for="add-lotus" class="add-trolley-label">
+                  <span class="txt-add">Add to Trolley</span>
+                  <span class="txt-added">✓ In Trolley</span>
+                </label>
+                <a href="#detail-lotus" class="inspect-link">Inspect</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lookbook-card" data-cat="temple">
+            <div>
+              <div
+                class="swatch-bar"
+                style="background: linear-gradient(90deg, #a88f63 75%, #7a1717 75%)"
+              ></div>
+              <span class="cat-label">Temple Morning</span>
+              <h3>Kasavu Ivory Gold</h3>
+              <p>
+                Warm champagne-ivory silk framed by a classic temple-red
+                border and golden zari checks.
+              </p>
+            </div>
+            <div class="card-foot">
+              <strong>₹38,000</strong>
+              <div class="rail-card-actions">
+                <label for="add-ivory" class="add-trolley-label">
+                  <span class="txt-add">Add to Trolley</span>
+                  <span class="txt-added">✓ In Trolley</span>
+                </label>
+                <a href="#detail-ivory" class="inspect-link">Inspect</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- PURE CSS TROLLEY DRAWER -->
+    <div class="css-trolley-backdrop">
+      <aside class="css-trolley-drawer" aria-label="Heritage Trolley">
+        <div>
+          <div class="trolley-head">
+            <h2>Heritage Trolley (<span class="trolley-count"></span>)</h2>
+            <label for="trolley-toggle" class="trolley-close-btn" aria-label="Close">×</label>
+          </div>
+
+          <p class="trolley-empty">
+            Your trolley is empty. Click <strong>Add to Trolley</strong> on any
+            dress on the brass rail or lookbook.
+          </p>
+
+          <ul class="trolley-list">
+            <li class="trolley-row row-koorai">
+              <div class="row-info">
+                <strong>Koorai Crimson</strong>
+                <span>Bridal Muhurtham • ₹48,500</span>
+              </div>
+              <label for="add-koorai" class="row-remove">Remove</label>
+            </li>
+            <li class="trolley-row row-emerald">
+              <div class="row-info">
+                <strong>Midnight Emerald</strong>
+                <span>Evening Reception • ₹42,000</span>
+              </div>
+              <label for="add-emerald" class="row-remove">Remove</label>
+            </li>
+            <li class="trolley-row row-saffron">
+              <div class="row-info">
+                <strong>Saffron Marigold</strong>
+                <span>Sacred Festive • ₹36,000</span>
+              </div>
+              <label for="add-saffron" class="row-remove">Remove</label>
+            </li>
+            <li class="trolley-row row-peacock">
+              <div class="row-info">
+                <strong>Royal Mayil Blue</strong>
+                <span>Temple Motif • ₹44,000</span>
+              </div>
+              <label for="add-peacock" class="row-remove">Remove</label>
+            </li>
+            <li class="trolley-row row-lotus">
+              <div class="row-info">
+                <strong>Kamala Magenta</strong>
+                <span>Bridal Trousseau • ₹46,500</span>
+              </div>
+              <label for="add-lotus" class="row-remove">Remove</label>
+            </li>
+            <li class="trolley-row row-ivory">
+              <div class="row-info">
+                <strong>Kasavu Ivory Gold</strong>
+                <span>Temple Morning • ₹38,000</span>
+              </div>
+              <label for="add-ivory" class="row-remove">Remove</label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="trolley-footer">
+          <a href="/#ceremonies" class="trolley-btn" style="display: block; text-align: center">
+            Proceed to 3D Atelier Checkout
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- PURE CSS :TARGET MODALS -->
+    <div id="detail-koorai" class="css-modal">
+      <div class="css-modal-box">
+        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
+        <span class="eyebrow">Bridal Muhurtham • ₹48,500</span>
+        <h3>Koorai Crimson</h3>
+        <p>
+          Woven over 35 days in Kanchipuram with three-ply mulberry silk and
+          authentic silver-core 24K gold zari.
+        </p>
+        <ul class="spec-list">
+          <li><strong>Body Shade:</strong> Deep Vermilion Crimson (#800020)</li>
+          <li><strong>Border:</strong> Stepped Gopuram Korvai (#D4AF37)</li>
+          <li><strong>Certification:</strong> Silk Mark &amp; Handloom Mark</li>
+        </ul>
+        <div class="modal-actions">
+          <label for="add-koorai" class="add-trolley-label">
+            <span class="txt-add">Add to Trolley</span>
+            <span class="txt-added">✓ In Trolley</span>
+          </label>
+          <a href="/#ceremonies" class="rail-back-btn">Open 3D Atelier</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="detail-emerald" class="css-modal">
+      <div class="css-modal-box">
+        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
+        <span class="eyebrow">Evening Reception • ₹42,000</span>
+        <h3>Midnight Emerald</h3>
+        <p>
+          Lustrous forest-emerald silk adorned with antique zari floral buttas
+          and a sculpted peacock pallu.
+        </p>
+        <ul class="spec-list">
+          <li><strong>Body Shade:</strong> Midnight Emerald (#0B3B2E)</li>
+          <li><strong>Border:</strong> Antique Gold Mayil (#E8D48B)</li>
+          <li><strong>Loom Time:</strong> 28 Days on Throw-Shuttle Loom</li>
+        </ul>
+        <div class="modal-actions">
+          <label for="add-emerald" class="add-trolley-label">
+            <span class="txt-add">Add to Trolley</span>
+            <span class="txt-added">✓ In Trolley</span>
+          </label>
+          <a href="/#ceremonies" class="rail-back-btn">Open 3D Atelier</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="detail-saffron" class="css-modal">
+      <div class="css-modal-box">
+        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
+        <span class="eyebrow">Sacred Festive • ₹36,000</span>
+        <h3>Saffron Marigold</h3>
+        <p>
+          Auspicious turmeric-saffron silk contrasted with a royal maroon
+          korvai border for temple mornings.
+        </p>
+        <ul class="spec-list">
+          <li><strong>Body Shade:</strong> Saffron Marigold (#B86B11)</li>
+          <li><strong>Border:</strong> Royal Maroon Temple (#5A0D18)</li>
+          <li><strong>Warp:</strong> 20/22 Denier Twisted Mulberry Silk</li>
+        </ul>
+        <div class="modal-actions">
+          <label for="add-saffron" class="add-trolley-label">
+            <span class="txt-add">Add to Trolley</span>
+            <span class="txt-added">✓ In Trolley</span>
+          </label>
+          <a href="/#ceremonies" class="rail-back-btn">Open 3D Atelier</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="detail-peacock" class="css-modal">
+      <div class="css-modal-box">
+        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
+        <span class="eyebrow">Temple Motif • ₹44,000</span>
+        <h3>Royal Mayil Blue</h3>
+        <p>
+          Inspired by Dravidian temple carvings, combining deep peacock blue
+          with Rudraksha and Yali zari borders.
+        </p>
+        <ul class="spec-list">
+          <li><strong>Body Shade:</strong> Royal Peacock Blue (#123456)</li>
+          <li><strong>Border:</strong> 24K Gold Yali &amp; Rudraksha (#D4AF37)</li>
+          <li><strong>Loom Time:</strong> 30 Days</li>
+        </ul>
+        <div class="modal-actions">
+          <label for="add-peacock" class="add-trolley-label">
+            <span class="txt-add">Add to Trolley</span>
+            <span class="txt-added">✓ In Trolley</span>
+          </label>
+          <a href="/#customizer" class="rail-back-btn">Customize in 3D</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="detail-lotus" class="css-modal">
+      <div class="css-modal-box">
+        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
+        <span class="eyebrow">Bridal Trousseau • ₹46,500</span>
+        <h3>Kamala Magenta</h3>
+        <p>
+          Radiant lotus-magenta Kanjeevaram woven with delicate gold lotus-vine
+          motifs across the pleats.
+        </p>
+        <ul class="spec-list">
+          <li><strong>Body Shade:</strong> Kamala Magenta (#6B1D4A)</li>
+          <li><strong>Border:</strong> Champagne Gold Zari (#E8D48B)</li>
+          <li><strong>Weave:</strong> Three-Shuttle Interlocked Korvai</li>
+        </ul>
+        <div class="modal-actions">
+          <label for="add-lotus" class="add-trolley-label">
+            <span class="txt-add">Add to Trolley</span>
+            <span class="txt-added">✓ In Trolley</span>
+          </label>
+          <a href="/#customizer" class="rail-back-btn">Customize in 3D</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="detail-ivory" class="css-modal">
+      <div class="css-modal-box">
+        <a href="#rail" class="css-modal-close" aria-label="Close">×</a>
+        <span class="eyebrow">Temple Morning • ₹38,000</span>
+        <h3>Kasavu Ivory Gold</h3>
+        <p>
+          Timeless ivory-gold silk framed by a classic temple-crimson border
+          for serene morning rituals.
+        </p>
+        <ul class="spec-list">
+          <li><strong>Body Shade:</strong> Warm Ivory Gold (#A88F63)</li>
+          <li><strong>Border:</strong> Temple Crimson (#7A1717)</li>
+          <li><strong>Certification:</strong> Pure Handloom Silk</li>
+        </ul>
+        <div class="modal-actions">
+          <label for="add-ivory" class="add-trolley-label">
+            <span class="txt-add">Add to Trolley</span>
+            <span class="txt-added">✓ In Trolley</span>
+          </label>
+          <a href="/#customizer" class="rail-back-btn">Customize in 3D</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="rail-footer">
+      <p>
+        StyleRack Heritage Weaves • Pure HTML5 &amp; CSS3 Style Rail &amp; Trolley
+      </p>
+    </footer>
+  </body>
+</html>

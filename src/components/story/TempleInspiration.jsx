@@ -18,7 +18,7 @@ const TEMPLE_MOTIFS = [
   {
     title: "Rudraksha & Chakra",
     image:
-      "https://images.unsplash.com/photo-1609748340878-8437f7b3a91c?w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&auto=format&fit=crop",
     description:
       "Sacred geometric beads and solar wheels repeated in rhythmic intervals, symbolizing protection and eternity.",
   },

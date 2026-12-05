@@ -40,6 +40,9 @@ export default function Navbar({ cartCount = 0, onCartClick }) {
         <a href="#customizer" onClick={handleLinkClick}>
           Customizer
         </a>
+        <a href="/rail-atelier.html" onClick={handleLinkClick}>
+          Style Rail
+        </a>
       </nav>
 
       <button
