@@ -126,3 +126,51 @@ npm run build
 # 5. Preview production build locally
 npm run preview
 ```
+
+---
+
+## 6. Jury Presentation & Live Demo Guide
+
+Use this section as a quick-reference script during your presentation.
+
+### 30-Second Elevator Pitch
+> **"StyleRack — Heritage Weaves"** bridges 400-year-old Kanchipuram handloom silk artistry with modern interactive web technology. Instead of static e-commerce product grids, we built an immersive digital atelier where customers experience the craft's lineage, explore Dravidian temple geometry in **real-time 3D**, customize their own saree's silk and zari colors on a **3D draped model**, and curate their selections in an interactive **Heritage Trolley**.
+
+### Step-by-Step Live Demo Flow (2–3 Minutes)
+1. **Intro Loader & Hero (`Loader.jsx`, `Hero.jsx`)**
+   - *Show*: Refresh the page to show the rotating mandala loader, then point out the responsive navbar (`Navbar.jsx`) and full-screen hero.
+   - *Say*: *"We start with a custom Framer Motion intro and a dark-gold heritage design system built with `Cormorant Garamond` typography."*
+2. **Storytelling Sections (`History.jsx`, `TempleInspiration.jsx`)**
+   - *Show*: Scroll through the 4-card Lineage grid and 3-card Dravidian Temple Motifs.
+   - *Say*: *"Each section uses `whileInView` scroll reveals so the story unfolds smoothly as the user scrolls."*
+3. **3D Temple Sanctum (`TempleScene.jsx`)**
+   - *Show*: Drag the 3D temple with your mouse to orbit around it.
+   - *Say*: *"This is rendered live in WebGL using Three.js and `@react-three/fiber`—not a video or GIF. The stepped gopuram and kalasam finial directly inspire Kanchipuram korvai borders."*
+4. **Thread of Gold (`ThreadOfGold.jsx`, `Goldparticles.jsx`)**
+   - *Show*: Point out the floating gold dust particles behind the 24K zari breakdown.
+   - *Say*: *"We layered a 3D `<Sparkles />` canvas behind the editorial section to give the gold zari story depth."*
+5. **Ceremonial Editions & Trolley (`Ceremonies.jsx`, `App.jsx`)**
+   - *Show*: Click **Add to Trolley** on any ceremonial saree; show the slide-over Trolley drawer opening automatically.
+   - *Say*: *"Adding an item updates the global Trolley state in `App.jsx` and opens the drawer."*
+6. **3D Saree Customizer (`SareeCustomizer.jsx`)**
+   - *Show*: Click a heritage preset (e.g., *Midnight Emerald*) or change the Body/Border color pickers, drag the 3D saree drape, then click **Add Custom Weave to Trolley — ₹52,000**.
+   - *Say*: *"Users can customize both body silk and zari border colors in real time on a 3D pleated saree model, and add their bespoke combination directly to the Trolley with its own color swatch."*
+7. **Trolley Checkout Flow (`App.jsx`)**
+   - *Show*: Use `+` / `-` to adjust quantities, point out the live `₹` subtotal, and click **Confirm Weave Order**.
+   - *Say*: *"The Trolley handles duplicate merging, quantity updates, dynamic Indian Rupee subtotal formatting, and order confirmation."*
+
+### Key Technical Highlights for Jury
+- **Real-Time 3D in React**: Built with `Three.js` (`^0.187.0`), `@react-three/fiber` (`^9.8.2`), and `@react-three/drei` (`^10.7.9`)—all 3D geometry (`SareeDrape3D`, `Temple`) is declarative JSX.
+- **Zero-Backend Instant UX**: State is cleanly centralized in `App.jsx` so ceremonial editions and custom 3D weaves share one unified Trolley flow.
+- **Code Quality & Performance**: Bundled with `Vite 8`, animated with `Framer Motion 15`, and verified with `Oxlint` (0 errors, 0 warnings).
+
+### Likely Jury Questions & Quick Answers
+- **Q: Why use Three.js / React Three Fiber instead of static images?**
+  - *A*: Static images can't show how arbitrary user-chosen body and border colors interact under lighting on silk pleats. `@react-three/fiber` lets users orbit and preview custom combinations instantaneously in the browser.
+- **Q: How does the 3D customizer communicate with the Trolley?**
+  - *A*: `SareeCustomizer` passes `{ bodyColor, borderColor }` up to `App.jsx` via the `onCustomize` callback prop. When the user clicks *Add Custom Weave to Trolley*, `App.jsx` generates a unique key from those hex codes and stores a `swatch` object in `trolleyItems`.
+- **Q: Is the site mobile-friendly?**
+  - *A*: Yes—`story.css` includes responsive breakpoints at `900px` and `650px` that collapse multi-column grids to a single column and switch the navbar to a toggleable mobile menu.
+- **Q: What would be the next step to take this to production?**
+  - *A*: Connecting `trolleyItems` and `Confirm Weave Order` to a backend order API and payment gateway (e.g., Razorpay/Stripe), plus adding GLTF/GLB handloom cloth textures to the 3D drape.
+
