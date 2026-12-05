@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X, Trash2, Plus, Minus, CheckCircle2 } from "lucide-react";
 import Loader from "./components/story/Loader";
 import Navbar from "./components/story/Navbar";
@@ -6,20 +6,55 @@ import Hero from "./components/story/Hero";
 import History from "./components/story/History";
 import TempleInspiration from "./components/story/TempleInspiration";
 import ThreadOfGold from "./components/story/ThreadOfGold";
+import SareeRail from "./components/story/SareeRail";
+import SareeStory from "./components/story/SareeStory";
 import Ceremonies from "./components/story/Ceremonies";
 import Footer from "./components/story/Footer";
 import GoldParticles from "./components/3d/Goldparticles";
 import TempleScene from "./components/3d/TempleScene";
 import SareeCustomizer from "./components/3d/SareeCustomizer";
+import { getSareeById } from "./data/sareeStories";
+
+function parseStoryIdFromHash() {
+  const hash = window.location.hash || "";
+  const match = hash.match(/^#saree-story\/([^/?#]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
 
 export default function App() {
   const [trolleyItems, setTrolleyItems] = useState([]);
   const [trolleyOpen, setTrolleyOpen] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [activeStoryId, setActiveStoryId] = useState(() => parseStoryIdFromHash());
   const [customPalette, setCustomPalette] = useState({
     bodyColor: "#800020",
     borderColor: "#D4AF37",
   });
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const nextId = parseStoryIdFromHash();
+      setActiveStoryId(nextId);
+      if (nextId) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  const handleOpenStory = (id) => {
+    window.location.hash = `#saree-story/${encodeURIComponent(id)}`;
+  };
+
+  const handleCloseStory = () => {
+    window.location.hash = "#heirloom-rail";
+    setActiveStoryId(null);
+    setTimeout(() => {
+      document.getElementById("heirloom-rail")?.scrollIntoView({ behavior: "smooth" });
+    }, 60);
+  };
 
   const handleAddToTrolley = (item) => {
     setOrderPlaced(false);
@@ -78,65 +113,80 @@ export default function App() {
       <Loader />
       <Navbar cartCount={totalCount} onCartClick={() => setTrolleyOpen(true)} />
 
-      <main>
-        <Hero />
-        <History />
-        <TempleInspiration />
+      {activeStoryId ? (
+        <main>
+          <SareeStory
+            saree={getSareeById(activeStoryId)}
+            onBack={handleCloseStory}
+            onAddToTrolley={handleAddToTrolley}
+          />
+        </main>
+      ) : (
+        <main>
+          <Hero />
+          <History />
+          <TempleInspiration />
 
-        <section
-          id="temple-3d"
-          className="sr-section"
-          style={{ background: "#17100d", paddingBottom: "40px" }}
-        >
-          <div className="sr-section-heading" style={{ marginBottom: "24px" }}>
-            <span className="sr-eyebrow">Interactive 3D Sanctum</span>
-            <h2>
-              Explore the <span>Temple</span> Geometry
-            </h2>
-            <p>
-              Drag to orbit the sculpted gopuram silhouette that inspires our
-              korvai borders.
-            </p>
-          </div>
-          <TempleScene />
-        </section>
-
-        <div style={{ position: "relative", background: "var(--bg)" }}>
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              pointerEvents: "none",
-              opacity: 0.75,
-              overflow: "hidden",
-            }}
+          <section
+            id="temple-3d"
+            className="sr-section"
+            style={{ background: "#17100d", paddingBottom: "40px" }}
           >
-            <GoldParticles />
-          </div>
-          <ThreadOfGold />
-        </div>
+            <div className="sr-section-heading" style={{ marginBottom: "24px" }}>
+              <span className="sr-eyebrow">Interactive 3D Sanctum</span>
+              <h2>
+                Explore the <span>Temple</span> Geometry
+              </h2>
+              <p>
+                Drag to orbit the sculpted gopuram silhouette that inspires our
+                korvai borders.
+              </p>
+            </div>
+            <TempleScene />
+          </section>
 
-        <Ceremonies onAddToRack={handleAddToTrolley} />
-
-        <div id="customizer">
-          <SareeCustomizer onCustomize={setCustomPalette} />
-          <div
-            style={{
-              background: "var(--bg)",
-              textAlign: "center",
-              paddingBottom: "70px",
-            }}
-          >
-            <button
-              type="button"
-              className="sr-btn sr-btn-gold"
-              onClick={handleAddCustomSaree}
+          <div style={{ position: "relative", background: "var(--bg)" }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                pointerEvents: "none",
+                opacity: 0.75,
+                overflow: "hidden",
+              }}
             >
-              Add Custom Weave to Trolley — ₹52,000
-            </button>
+              <GoldParticles />
+            </div>
+            <ThreadOfGold />
           </div>
-        </div>
-      </main>
+
+          <SareeRail
+            onAddToTrolley={handleAddToTrolley}
+            onOpenStory={handleOpenStory}
+          />
+
+          <Ceremonies onAddToRack={handleAddToTrolley} />
+
+          <div id="customizer">
+            <SareeCustomizer onCustomize={setCustomPalette} />
+            <div
+              style={{
+                background: "var(--bg)",
+                textAlign: "center",
+                paddingBottom: "70px",
+              }}
+            >
+              <button
+                type="button"
+                className="sr-btn sr-btn-gold"
+                onClick={handleAddCustomSaree}
+              >
+                Add Custom Weave to Trolley — ₹52,000
+              </button>
+            </div>
+          </div>
+        </main>
+      )}
 
       <Footer />
 

@@ -1,0 +1,623 @@
+/* ============================================================
+   THE HEIRLOOM RAIL & DIGITAL HERITAGE STORY
+   Consistent with StyleRack Design System (story.css)
+   ============================================================ */
+
+.hr-section {
+  position: relative;
+  padding: 90px 0 80px;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(201, 162, 39, 0.1), transparent 58%),
+    linear-gradient(180deg, var(--bg) 0%, #22130c 50%, var(--bg) 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hr-header {
+  padding: 0 7%;
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.hr-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 500;
+  margin: 12px 0 10px;
+  color: var(--cream);
+}
+
+.hr-header h2 span {
+  color: var(--gold);
+}
+
+.hr-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-style: italic;
+  color: var(--light-gold);
+  margin-bottom: 10px;
+}
+
+.hr-instruction {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+
+/* ============================================================
+   WARDROBE RAIL STAGE & CONTROLS
+   ============================================================ */
+
+.hr-wardrobe-wrap {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 7%;
+}
+
+.hr-controls-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hr-nav-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  background: rgba(42, 26, 16, 0.85);
+  color: var(--light-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hr-nav-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+}
+
+/* Metallic Gold Wardrobe Rail */
+.hr-rail-assembly {
+  position: relative;
+  padding-top: 8px;
+}
+
+.hr-brass-rod {
+  position: relative;
+  height: 12px;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #fff2b2 0%,
+    #d4af37 42%,
+    #5f430b 84%,
+    #c9a227 100%
+  );
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.78),
+    0 0 18px rgba(201, 162, 39, 0.35);
+}
+
+.hr-brass-rod::before,
+.hr-brass-rod::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff5c4, #b58d24 65%, #4a3306 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.hr-brass-rod::before {
+  left: -6px;
+}
+
+.hr-brass-rod::after {
+  right: -6px;
+}
+
+/* Horizontal Scrollable Rail Track */
+.hr-track {
+  display: flex;
+  gap: 38px;
+  overflow-x: auto;
+  padding: 6px 18px 34px;
+  cursor: grab;
+  user-select: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.hr-track:active {
+  cursor: grabbing;
+}
+
+.hr-track::-webkit-scrollbar {
+  height: 5px;
+}
+
+.hr-track::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 39, 0.45);
+  border-radius: 999px;
+}
+
+/* Hanging Saree Item */
+.hr-saree-hanger {
+  position: relative;
+  flex: 0 0 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  transform-origin: top center;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.hr-saree-hanger.is-dimmed {
+  opacity: 0.42;
+  filter: saturate(0.75);
+}
+
+.hr-hanger-hook {
+  width: 16px;
+  height: 22px;
+  border: 3px solid var(--light-gold);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  margin-top: -10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hr-hanger-bar {
+  width: 132px;
+  height: 18px;
+  border-top: 5px solid var(--gold);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-radius: 50% 50% 0 0;
+  margin-top: -2px;
+}
+
+/* Draped Silk Saree Visual (Primary Visual Element) */
+.hr-drape {
+  position: relative;
+  width: 172px;
+  height: 290px;
+  margin-top: -5px;
+  border-radius: 18px 18px 8px 8px;
+  clip-path: polygon(
+    18% 0%,
+    38% 5%,
+    62% 5%,
+    82% 0%,
+    96% 18%,
+    100% 100%,
+    0% 100%,
+    4% 18%
+  );
+  overflow: hidden;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.72);
+  background: var(--secondary);
+}
+
+.hr-drape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.hr-saree-hanger:hover .hr-drape img,
+.hr-saree-hanger.is-selected .hr-drape img {
+  transform: scale(1.06);
+}
+
+/* Vertical Silk Pleat Lighting Overlay */
+.hr-drape-pleats {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 5px,
+      rgba(0, 0, 0, 0.25) 5px,
+      rgba(0, 0, 0, 0.25) 14px
+    ),
+    linear-gradient(180deg, rgba(20, 10, 5, 0.15) 0%, rgba(16, 8, 4, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* Zari Border Accent Band */
+.hr-zari-hem {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  border-top: 2px solid var(--light-gold);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.hr-saree-caption {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.hr-saree-caption span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hr-saree-caption h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--cream);
+  margin: 4px 0 2px;
+}
+
+.hr-saree-caption small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ============================================================
+   SELECTED SAREE EXPANDED PRESENTATION
+   ============================================================ */
+
+.hr-detail-panel {
+  max-width: 1180px;
+  margin: 28px auto 0;
+  background: var(--secondary);
+  border: 1px solid var(--gold);
+  padding: 34px;
+  position: relative;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.75);
+}
+
+.hr-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  background: rgba(26, 15, 10, 0.85);
+  border: 1px solid var(--border);
+  color: var(--light-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hr-close-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.hr-detail-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hr-detail-image {
+  position: relative;
+  border: 1px solid var(--gold);
+  overflow: hidden;
+  height: 430px;
+}
+
+.hr-detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hr-detail-body h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 500;
+  color: var(--light-gold);
+  margin: 8px 0 12px;
+}
+
+.hr-detail-desc {
+  color: var(--cream);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.hr-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.hr-meta-item span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hr-meta-item strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.hr-detail-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Heritage QR Identification Tag */
+.hr-qr-tag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #170d08;
+  border: 1px solid var(--gold);
+  padding: 10px 14px;
+}
+
+.hr-qr-frame {
+  width: 92px;
+  height: 92px;
+  background: var(--cream);
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.hr-qr-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hr-qr-meta span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hr-qr-meta strong {
+  display: block;
+  font-size: 13px;
+  color: var(--cream);
+  margin: 3px 0;
+}
+
+.hr-qr-meta small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hr-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ============================================================
+   DIGITAL HERITAGE STORY PAGE (QR DESTINATION)
+   ============================================================ */
+
+.hs-page {
+  min-height: 100vh;
+  padding: 120px 7% 80px;
+  background: var(--bg);
+  color: var(--cream);
+}
+
+.hs-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hs-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 10px 18px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--light-gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hs-back-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.hs-identity {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 40px;
+  background: var(--secondary);
+  border: 1px solid var(--gold);
+  padding: 32px;
+  margin-bottom: 42px;
+}
+
+.hs-identity-img {
+  border: 1px solid var(--border);
+  height: 460px;
+  overflow: hidden;
+}
+
+.hs-identity-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hs-identity-info h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4.5vw, 54px);
+  font-weight: 500;
+  color: var(--light-gold);
+  margin: 10px 0 12px;
+}
+
+.hs-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.hs-block {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  padding: 28px;
+}
+
+.hs-block h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--light-gold);
+  margin: 8px 0 12px;
+}
+
+.hs-block p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.hs-artisan-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  align-items: center;
+  background: #21140d;
+  border: 1px solid var(--gold);
+  padding: 28px;
+}
+
+.hs-artisan-photo {
+  width: 200px;
+  height: 220px;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+}
+
+.hs-sample-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  color: var(--light-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hs-care-list {
+  margin: 12px 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .hr-detail-grid,
+  .hs-identity {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-detail-image,
+  .hs-identity-img {
+    height: 320px;
+  }
+
+  .hs-sections-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .hr-section {
+    padding: 70px 0 60px;
+  }
+
+  .hr-wardrobe-wrap {
+    padding: 0 5%;
+  }
+
+  .hr-saree-hanger {
+    flex: 0 0 175px;
+  }
+
+  .hr-drape {
+    width: 152px;
+    height: 250px;
+  }
+
+  .hr-detail-panel {
+    padding: 22px 18px;
+  }
+
+  .hr-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hs-artisan-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hs-artisan-photo {
+    width: 100%;
+    height: 220px;
+  }
+}
